@@ -11,3 +11,4 @@ Sprint ideas
 * Start working on take vs indexing speed differences
 * Clean up NumPy ad-hoc templating to use tempita
 * Integrate nanmean/etc... from @WeatherGod (https://github.com/numpy/numpy/pull/3416)
+* add optional dtype parameter to linspace and logspace functions.  from @jjhelmus
