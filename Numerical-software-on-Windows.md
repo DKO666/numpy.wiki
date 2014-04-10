@@ -122,7 +122,7 @@ language wrappers:
 
 The options for a 64-bit Fortran compiler on Windows are:
 
-* Cygwin gfortran
+* [Cygwin gfortran](http://cygwin.com/cygwin/packages/x86_64/gcc-fortran)
 * MinGW64 gfortran
 * [Intel Fortran](http://software.intel.com/en-us/fortran-compilers).  "From
   $849".  This Intel document on
@@ -138,16 +138,19 @@ The options for a 64-bit Fortran compiler on Windows are:
 * gfortran from [Fortran tools for
   Windows](http://www.fortran.com/products-page/compilers/fortrantools-for-windows)
 * [NAG Fortran builder](http://www.nag.com/nagware/NP/fortranbuilder.asp)
-* [Lahey Fortran](http://www.lahey.com/lf75/lf75.htm) - from $175 educational
-  license for Lahey / GNU Fortran.
+* [Lahey Fortran](http://www.lahey.com/lf75/lf75.htm) - from $175 for
+  an educational license for Lahey / GNU Fortran.
 
-?? Comment about integrating MinGW with Visual Studio builds?
+## Mixing Cygwin / MinGW and Visual Studio
+
+Various problems can arise - see [OpenBLAS with
+VS](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio) and [MSVC and MinGW DLLs](http://www.mingw.org/wiki/MSVC_and_MinGW_DLLs) for examples.
 
 ## Unix-like build systems
 
 * [Cygwin](http://www.cygwin.com) contains a full range of Unix build tools.
   However, by default, builds on Cygwin link to a Cygwin-specific DLL
-  providing as posix compatibility layer.  This can cause problems when
+  providing a posix compatibility layer.  This can cause problems when
   different libraries compile against different versions of the DLL.  It is
   easy to run into problems with [multiple copies of the DLL](http://cygwin.com/faq.html#faq.using.multiple-copies)
 * [msys](http://www.mingw.org/wiki/MSYS) provides a build toolchain including
@@ -159,18 +162,78 @@ The options for a 64-bit Fortran compiler on Windows are:
   [MinGW64](http://mingw-w64.sourceforge.net/) 32 and 64-bit GNU compilers.
   However, it is experimental and changes rapidly.
 
+## An aside - finding DLLs
+
+If a program tries to load a DLL called ``mylibrary.dll``, Windows has to
+decide which directories it should search for ``mylibrary.dll``.
+
+Applications and libraries often need to ship DLLs, and they need to make sure
+the application / libraries finds the correct version.
+
+One place that Windows looks for DLLs is on the system $PATH (the ``%PATH%``
+variable in ``cmd.exe``, or ``$env:PATH`` in Powershell).  It is not safe in
+general to put our own ``mylibrary.dll`` into some system directory like
+``WINDOWS/system`` because another application may depend on a different
+version of the DLL that is also called ``mylibrary.dll``.
+
+For reference here is the [standard DLL search
+algorithm](http://msdn.microsoft.com/en-us/library/ms682586.aspx#standard_search_order_for_desktop_applications).
+See this [exploration of DLL search
+settings](http://www.flounder.com/loadlibrary_explorer.htm) for more
+explanation.
+
+Alternative strategies for finding the right DLL are:
+
+* Putting the required DLL in the same directory as the calling executable,
+  assuming the standard search order is in place.
+* Using the ``LOAD_WITH_ALTERED_SEARCH_PATH`` flag to the DLL loading call
+  ``LoadLibraryEx``.  In this case you get the [alternate DLL search
+  algorithm](http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586.aspx#alternate_search_order_for_desktop_applications),
+  which looks in the directory containing the loading DLL instead of the
+  directory containing the calling executable.
+* Setting an extra DLL search directory with
+  [SetDllDirectory](http://msdn.microsoft.com/en-us/library/windows/desktop/ms686203.aspx).
+  This call also "effectively disables safe DLL search mode while the
+  specified directory is in the search path". See the [standard DLL search
+  algorithm](http://msdn.microsoft.com/en-us/library/ms682586.aspx#standard_search_order_for_desktop_applications)
+  for more detail on safe DLL search mode.
+* Adding a specific directory to the search path with
+  [AddDllDirectory](http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513.asp).
+  This only works for updated Windows 7 and later.
+* Using [private
+  assemblies](http://msdn.microsoft.com/en-us/library/windows/desktop/ff951638.aspx)
+  to specify a set of DLLs specific to the application.
+
 ## Building installers for numerical libraries on Windows
 
-Build instructions on Windows for:
+### Numpy / scipy
 
-* [numpy / scipy](http://www.scipy.org/scipylib/building)
-* [R](http://cran.r-project.org/doc/manuals/R-admin.html#Building-from-source)
+See [Building numpy / scipy](http://www.scipy.org/scipylib/building).
+
+Standard Windows compile uses:
+
+* MinGW or Cygwin for build tools
+* ATLAS for BLAS / LAPACK
+* MinGW or Cygwin for Fortran
+
+Standard numpy and scipy binary releases on Windows use pre-compiled ATLAS
+libraries and are 32-bit only because of the difficulty of compiling ATLAS on
+64-bit Windows.  Because of the problem of locating DLLs, ATLAS is linked
+statically.
+
+### R
+
+See [building R from source](http://cran.r-project.org/doc/manuals/R-admin.html#Building-from-source)
+
+
+
 * [octave](http://www.gnu.org/software/octave/doc/interpreter/Build-Tools.html#Build-Tools)
 * [sage](http://www.sagemath.org/doc/installation/source.html)
 * [scilab](http://wiki.scilab.org/Compiling%20Scilab%205.x%20under%20Windows)
 * [juilia](https://github.com/JuliaLang/julia/blob/master/README.windows.md)
 
 ## DLL versioning
+
 
 ?? Comments here about problem of putting DLLs on path?
 
