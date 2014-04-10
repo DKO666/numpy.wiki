@@ -145,16 +145,25 @@ The options for a 64-bit Fortran compiler on Windows are:
 * [Lahey Fortran](http://www.lahey.com/lf75/lf75.htm) - from $175 for
   an educational license for Lahey / GNU Fortran.
 
+If all Fortran code is compatible with Fortran 77, it is also possible to
+compile the Fortran code with a C compiler by converting the Fortran code to C
+with [f2c](http://en.wikipedia.org/wiki/F2c).
+
 ## Mixing Cygwin / MinGW and Visual Studio
 
 Various problems can arise - see [OpenBLAS with
 VS](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio) and [MSVC and MinGW DLLs](http://www.mingw.org/wiki/MSVC_and_MinGW_DLLs) for examples.
 
-Application and DLLs have to make sure that they do not use different MSVC
+Applications and DLLs have to make sure that they do not use different MSVC
 runtime libraries in the same process.
 
 MinGW-64 lacks intrinsic support for choosing MSVC runtimes as a gcc option.
-The workaround it to create and patch the gcc specs file.
+For example, Python 3.3 was compiled with MSVC 10 (VS 2010). A Python
+extension will be in the same process as Python, and so will also need to link
+against the MSVC 10 run-times.
+
+The workaround is to create and patch the gcc specs file for the particular
+MSVC runtime you want to link against.
 
 ## Unix-like build systems
 
@@ -203,8 +212,16 @@ Alternative strategies for finding the right DLL are:
   directory containing the calling executable.
 * Setting an extra DLL search directory with
   [SetDllDirectory](http://msdn.microsoft.com/en-us/library/windows/desktop/ms686203.aspx).
-  This call also "effectively disables safe DLL search mode while the
-  specified directory is in the search path". See the [standard DLL search
+  The Microsoft documentation on the
+  [LoadLibraryEx](http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179.aspx>)
+  call says this about ``SetDllDirectory``:
+
+  > However, be aware that using SetDllDirectory effectively disables safe DLL
+  > search mode while the specified directory is in the search path and it is
+  > not thread safe.  If possible, it is best to use AddDllDirectory to modify a
+  > default process search path.
+
+  See the [standard DLL search
   algorithm](http://msdn.microsoft.com/en-us/library/ms682586.aspx#standard_search_order_for_desktop_applications)
   for more detail on safe DLL search mode.
 * Adding a specific directory to the search path with
@@ -233,11 +250,51 @@ statically.
 
 ### R
 
-See [building R from source](http://cran.r-project.org/doc/manuals/R-admin.html#Building-from-source).
+See [building R from
+source](http://cran.r-project.org/doc/manuals/R-admin.html#Building-from-source)
+and [R Windows
+toolset](http://cran.r-project.org/doc/manuals/R-admin.html#The-Windows-toolset).
+
+In the Windows toolset page, a typical quote:
+
+> We have found that the build process for R is quite sensitive to the choice
+> of tools: please follow our instructions exactly, even to the choice of
+> particular versions of the tools
+
+The R build depends on a customized set of [Windows tools for
+R](http://cran.r-project.org/bin/windows/Rtools). These include [copies of
+Cygwin command line
+tools](http://cran.r-project.org/doc/manuals/R-admin.html#The-command-line-tools)
+and a [copy of the MinGW-w64
+toolchain](http://cran.r-project.org/doc/manuals/R-admin.html#The-MinGW_002dw64-toolchain)
+
+So, R uses:
+
+* MinGW / Cygwin copies for build tools
+* [Copies of reference BLAS](http://cran.r-project.org/bin/windows/base/rw-FAQ.html#Can-I-use-a-fast-BLAS_003f)
+* MinGW for Fortran
 
 ### Octave
 
-See [build tools for octave](http://www.gnu.org/software/octave/doc/interpreter/Build-Tools.html#Build-Tools).
+See [Octave for Windows](http://wiki.octave.org/Octave_for_Microsoft_Windows)
+and [Octave-forge Windows
+directory](https://sourceforge.net/p/octave/code/HEAD/tree/trunk/octave-forge/admin/Windows/).
+
+Octave binary releases are behind Windows compared with Mac (3.6.4 vs 3.8.0). The top of the
+Octave Windows page says:
+
+> GNU Octave is primarily developed on GNU/Linux and other POSIX conformal
+> systems. The ports of GNU Octave to Windows use different approaches to get
+> most of the original Octave and adapt it to Microsoft Windows idiosyncrasies
+> (eg: dynamic libraries, file paths, permissions, environment variables, GUI
+> system, etc). Bear this in mind and don't panic if you get unexpected
+> results.
+
+* There appear to be Octave builds with MinGW, Cygwin and MSVC. The MinGW
+  builds look like they are 32-bit.
+* BLAS is both of (choice of) OpenBLAS and ATLAS
+* It's not clear to me how the MSVC builds deal with Fortran. They may use
+  ``f2c`` to convert the Fortran code to C.
 
 ### Sage
 
