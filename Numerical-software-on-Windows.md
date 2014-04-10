@@ -62,6 +62,10 @@ language wrappers:
   license terms.  Even with the modified license, the open-source developer
   has to take responsibility for legal fees that they are unlikely to be able
   to pay.
+
+  See discussions about [MKL on numpy mailing
+  list](http://numpy-discussion.10968.n7.nabble.com/Windows-wheels-using-MKL-td37097.html)
+  and [MKL on Julia issues](https://github.com/JuliaLang/julia/issues/4272).
 * AMD Core Math Library -
   [ACML](http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml).
   It is free of cost to use, and appears to perform roughly as well as the MKL
@@ -146,6 +150,12 @@ The options for a 64-bit Fortran compiler on Windows are:
 Various problems can arise - see [OpenBLAS with
 VS](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio) and [MSVC and MinGW DLLs](http://www.mingw.org/wiki/MSVC_and_MinGW_DLLs) for examples.
 
+Application and DLLs have to make sure that they do not use different MSVC
+runtime libraries in the same process.
+
+MinGW-64 lacks intrinsic support for choosing MSVC runtimes as a gcc option.
+The workaround it to create and patch the gcc specs file.
+
 ## Unix-like build systems
 
 * [Cygwin](http://www.cygwin.com) contains a full range of Unix build tools.
@@ -223,18 +233,22 @@ statically.
 
 ### R
 
-See [building R from source](http://cran.r-project.org/doc/manuals/R-admin.html#Building-from-source)
+See [building R from source](http://cran.r-project.org/doc/manuals/R-admin.html#Building-from-source).
 
+### Octave
 
+See [build tools for octave](http://www.gnu.org/software/octave/doc/interpreter/Build-Tools.html#Build-Tools).
 
-* [octave](http://www.gnu.org/software/octave/doc/interpreter/Build-Tools.html#Build-Tools)
-* [sage](http://www.sagemath.org/doc/installation/source.html)
-* [scilab](http://wiki.scilab.org/Compiling%20Scilab%205.x%20under%20Windows)
-* [juilia](https://github.com/JuliaLang/julia/blob/master/README.windows.md)
+### Sage
 
-## DLL versioning
+See [installing sage from
+source](http://www.sagemath.org/doc/installation/source.html)
 
+### Scilab
 
-?? Comments here about problem of putting DLLs on path?
+See [compiling scilab for
+Windows](http://wiki.scilab.org/Compiling%20Scilab%205.x%20under%20Windows)
 
-?? Comments about different Microsoft C and C++ runtime libraries?
+### Julia
+
+See [building juilia on Windows](https://github.com/JuliaLang/julia/blob/master/README.windows.md)
