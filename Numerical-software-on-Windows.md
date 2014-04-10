@@ -125,8 +125,14 @@ The options for a 64-bit Fortran compiler on Windows are:
 * Cygwin gfortran
 * MinGW64 gfortran
 * [Intel Fortran](http://software.intel.com/en-us/fortran-compilers).  "From
-  $849".  ?? I (MB) could not work out if binaries built with Intel Fortran
-  have any license restrictions.
+  $849".  This Intel document on
+  [redistribution](http://software.intel.com/sites/default/files/m/d/4/1/d/8/11x_Redistribution_FAQ_Windows.pdf)
+  appears to say that binaries built with Intel Fortran have no extra license
+  restrictions unless they link to any of: the IMSL numerical library; the MKL;
+  the Intel Performance Primitives; or the Intel Threading Building Blocks.
+  For any of these libraries, terms similar to the MKL license apply - users
+  must agree not to reverse engineer the libraries, and you must agree to pay
+  for Intel's lawyers if Intel gets sued.
 * [Absoft](http://www.fortran.com/products-page) (from $289 academic, $697
   commercial).
 * gfortran from [Fortran tools for
