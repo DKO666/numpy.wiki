@@ -94,8 +94,7 @@ language wrappers:
   show the reference BLAS / LAPACK to be considerably slower than any
   optimized library.
 * [gotoBLAS](https://www.tacc.utexas.edu/tacc-projects/gotoblas2http://www.lahey.com/lf75/lf75.htm). A library
-  written by Kazushige Goto, but no longer maintained. Now released under a
-  BSD license. At or near the top of benchmarks on which it has been tested
+  written by Kazushige Goto, and released under a BSD license, but no longer maintained. Goto now works for Intel. At or near the top of benchmarks on which it has been tested
   (e.g [BLAS LAPACK
   review](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf),
   [Eigen benchmarks](http://eigen.tuxfamily.org/index.php?title=Benchmark).
