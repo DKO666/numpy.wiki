@@ -2,7 +2,7 @@
 
 This is a survey of the build dependencies of numerical software on Windows.
 
-Fast numerics need optimized libaries for
+Fast numerics need optimized libraries for
 [BLAS](http://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms) and
 [LAPACK](http://en.wikipedia.org/wiki/LAPACK).   They also need a Fortran
 compiler to make use of standard Fortran numerical libraries.
@@ -87,7 +87,7 @@ language wrappers:
 
 * Netlib reference implementation - [netlib BLAS](http://www.netlib.org/blas),
   [netlib LAPACK](http://www.netlib.org/lapack/index.html).  Most available
-  bencmarks (e.g [R
+  benchmarks (e.g [R
   benchmarks](http://cran.r-project.org/web/packages/gcbd/vignettes/gcbd.pdf),
   [BLAS LAPACK
   review](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf)
@@ -99,7 +99,7 @@ language wrappers:
   (e.g [BLAS LAPACK
   review](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf),
   [Eigen benchmarks](http://eigen.tuxfamily.org/index.php?title=Benchmark).
-  Like MKL, ACML, chooses routines at runtime according to the procesor. Does
+  Like MKL, ACML, chooses routines at runtime according to the processor. Does
   not detect modern processors (after 2011).
 * [OpenBLAS](http://www.openblas.net) Fork of gotoBLAS updated for newer
   processors.  Appears to have only [three active
