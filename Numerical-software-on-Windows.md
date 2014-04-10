@@ -60,7 +60,7 @@ language wrappers:
   projects often want to allow automated installation without needing
   explicit agreement to license terms, and this would not conform to the MKL
   license terms.  Even with the modified license, the open-source developer
-  has to take responsibility for legal fee that they are unlikely to be able
+  has to take responsibility for legal fees that they are unlikely to be able
   to pay.
 * AMD Core Math Library -
   [ACML](http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml).
@@ -90,21 +90,21 @@ language wrappers:
   benchmarks (e.g [R
   benchmarks](http://cran.r-project.org/web/packages/gcbd/vignettes/gcbd.pdf),
   [BLAS LAPACK
-  review](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf)
+  review](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf))
   show the reference BLAS / LAPACK to be considerably slower than any
   optimized library.
 * [gotoBLAS](https://www.tacc.utexas.edu/tacc-projects/gotoblas2http://www.lahey.com/lf75/lf75.htm). A library
   written by Kazushige Goto, and released under a BSD license, but no longer maintained. Goto now works for Intel. At or near the top of benchmarks on which it has been tested
   (e.g [BLAS LAPACK
   review](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf),
-  [Eigen benchmarks](http://eigen.tuxfamily.org/index.php?title=Benchmark).
-  Like MKL, ACML, chooses routines at runtime according to the processor. Does
+  [Eigen benchmarks](http://eigen.tuxfamily.org/index.php?title=Benchmark)).
+  Like MKL and ACML, gotoBLAS chooses routines at runtime according to the processor. Does
   not detect modern processors (after 2011).
 * [OpenBLAS](http://www.openblas.net) Fork of gotoBLAS updated for newer
   processors.  Appears to have only [three active
   developers](https://github.com/xianyi/OpenBLAS/blob/develop/CONTRIBUTORS.md).
   Some worries about [bugs and lack of
-  tests](http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069659.html)
+  tests](http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069659.html).
 * Automatically tuned linear algebra software
   [ATLAS](http://math-atlas.sourceforge.net/). BSD license.  Uses
   comprehensive tests of parameters on a particular machine to chose from a
@@ -167,4 +167,5 @@ Build instructions on Windows for:
 ## DLL versioning
 
 ?? Comments here about problem of putting DLLs on path?
+
 ?? Comments about different Microsoft C and C++ runtime libraries?
