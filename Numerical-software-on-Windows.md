@@ -174,8 +174,7 @@ MSVC runtime you want to link against.
   easy to run into problems with [multiple copies of the DLL](http://cygwin.com/faq.html#faq.using.multiple-copies)
 * [msys](http://www.mingw.org/wiki/MSYS) provides a build toolchain including
   the [MinGW](http://www.mingw.org/) set of GNU compiler tools.  MinGW tries
-  to link against Microsoft C run-time libraries.  MSYS and MinGW are 32-bit
-  only.
+  to link against Microsoft C run-time libraries.
 * [msys2](http://www.mingw.org/wiki/MSYS2) is the current development version
   of MSYS, and supports 64-bit compilation using the
   [MinGW64](http://mingw-w64.sourceforge.net/) 32 and 64-bit GNU compilers.
