@@ -296,19 +296,49 @@ Octave Windows page says:
   [install.cmd](https://sourceforge.net/p/octave/code/HEAD/tree/trunk/octave-forge/admin/Windows/mingw-w64/dependencies/mingwinstaller/install.cmd)
   scripts to get dependencies.
 * BLAS is both of (choice of) OpenBLAS and ATLAS
-* It's not clear to me how the MSVC builds deal with Fortran. They may use
-  ``f2c`` to convert the Fortran code to C.
+* MinGW builds use gfortran. It's not clear to me (MB) how the MSVC builds
+  deal with Fortran. They may use ``f2c`` to convert the Fortran code to C.
 
 ### Sage
 
 See [installing sage from
 source](http://www.sagemath.org/doc/installation/source.html)
 
+Sage can only be built on Cygwin on Windows.  Uses:
+
+* Cygwin for build chain
+* Blas uses [ATLAS](http://www.sagemath.org/doc/installation/source.html#system-specific-requirements)
+* Fortran from gfortran
+
 ### Scilab
 
 See [compiling scilab for
 Windows](http://wiki.scilab.org/Compiling%20Scilab%205.x%20under%20Windows)
 
+The instructions include this command to checkout requirements for Windows:
+
+    svn export --force --username anonymous --password Scilab svn://svn.scilab.org/scilab/trunk/Dev-Tools/SE/Prerequirements/Windows scilab
+
+This fetches a large number of Windows binary packages that appear to include
+compiled reference BLAS, ATLAS, OpenBLAS, MKL, Python, java.
+
+So:
+
+* MSVC for build chain
+* One of reference BLAS, ATLAS, OpenBLAS, MKL
+* [Intel Fortran XE
+  2011](http://wiki.scilab.org/Visual%20Studio%20C%2B%2B%202008%20Pro%20%26%20Intel%20Fortran%2011)
+  or [f2c](http://wiki.scilab.org/Visual%20Studio%20C%2B%2B%202008%20Express)
+  for Fortran sources.
+
 ### Julia
 
 See [building juilia on Windows](https://github.com/JuliaLang/julia/blob/master/README.windows.md)
+
+Julia uses [MinGW-builds](https://sourceforge.net/projects/mingwbuilds) -
+binary builds of dual 32- / 64-bit MinGW compilers.
+
+* MinGW-builds / MSYS2 or MinGW-builds / MSYS for Unix build tools
+* OpenBLAS compiled as part of the build process
+* Fortran by
+  [gfortran](https://github.com/JuliaLang/julia/blob/master/README.md#Required-Build-Tools-External-Libraries)
