@@ -29,7 +29,7 @@ see below.
 
 ## Background
 
-### Common C compiler collections on Windows
+### Common compiler collections on Windows
 
 #### Microsoft Visual Studio
 
@@ -63,6 +63,32 @@ Another port of of the GNU compiler collection to Windows implementing
 multilib (32- and 64- bit compilation from the same compiler).
 
 Much younger than the MinGW project, and under rapid development.
+
+#### Intel compilers
+
+See [Intel C compilers](http://software.intel.com/en-us/c-compilers). Seem to
+be somewhere upward of $1000 for Windows C compiler.
+
+The [Intel developer license
+agreement](http://software.intel.com/sites/default/files/managed/95/23/Intel_SW_Dev_Products__EULA.pdf)
+says:
+
+> D. DISTRIBUTION: Distribution of the Redistributables is also subject to the
+> following limitations:
+
+> [clauses i through iii omitted]
+
+> (iv) shall use a license agreement that prohibits disassembly and reverse
+> engineering of the Redistributables,
+
+> (v) shall indemnify, hold harmless, and defend Intel and its suppliers from
+> and against any claims or lawsuits, including attorney's fees, that arise or
+> result from your distribution of any product.
+
+"Redistributables" does appear to cover run-time DLLs, it wasn't immediately
+clear to me (MB) whether it referred to statically linked object code.
+
+See below for discussion of Intel Fortran compiler.
 
 ## BLAS / LAPACK libraries
 
