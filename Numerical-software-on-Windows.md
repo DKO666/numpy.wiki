@@ -181,6 +181,9 @@ MSVC runtime you want to link against.
   [MinGW64](http://mingw-w64.sourceforge.net/) 32 and 64-bit GNU compilers.
   However, it is experimental and changes rapidly.
 
+Another option is using cross-compilers like [MXE](http://mxe.cc).  MXE does
+MinGW builds from Linux.
+
 ## An aside - finding DLLs
 
 If a program tries to load a DLL called ``mylibrary.dll``, Windows has to
@@ -290,14 +293,17 @@ Octave Windows page says:
 > system, etc). Bear this in mind and don't panic if you get unexpected
 > results.
 
-* There appear to be Octave builds with MinGW, Cygwin and MSVC. The current MinGW
-  builds look like they are 32-bit.  Approach seems to be to specify a custom
-  MSYS / MinGW environment via
+* There appear to be Octave builds with MinGW, Cygwin and MSVC. The current
+  MinGW builds look like they are 32-bit.  Approach seems to be to specify a
+  custom MSYS / MinGW environment via
   [install.cmd](https://sourceforge.net/p/octave/code/HEAD/tree/trunk/octave-forge/admin/Windows/mingw-w64/dependencies/mingwinstaller/install.cmd)
-  scripts to get dependencies.
+  scripts to get dependencies.  MSVC builds apparently need MSYS - see [this
+  email
+  thread](http://octave.1599824.n4.nabble.com/Octave-Visual-Studio-build-td4650732.html).
 * BLAS is both of (choice of) OpenBLAS and ATLAS
 * MinGW builds use gfortran. It's not clear to me (MB) how the MSVC builds
-  deal with Fortran. They may use ``f2c`` to convert the Fortran code to C.
+  deal with Fortran. They may use MinGW gfortran - see links in [this
+  thread](http://octave.1599824.n4.nabble.com/Octave-Visual-Studio-build-td4650732.html)
 
 ### Sage
 
@@ -307,7 +313,7 @@ source](http://www.sagemath.org/doc/installation/source.html)
 Sage can only be built on Cygwin on Windows.  Uses:
 
 * Cygwin for build chain
-* Blas uses [ATLAS](http://www.sagemath.org/doc/installation/source.html#system-specific-requirements)
+* [Blas from ATLAS](http://www.sagemath.org/doc/installation/source.html#system-specific-requirements)
 * Fortran from gfortran
 
 ### Scilab
