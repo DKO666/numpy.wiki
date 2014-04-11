@@ -5,7 +5,7 @@ The numerical ecosystem could really use a modern, optionally-multithreaded BLAS
 * Speed
 * Portability
 
-In roughly that order.
+...in roughly that order.
 
 OpenBLAS is currently the library that's closest to providing these things, but there are a number of improvements possible. Fixing these might make some good concrete targets for people to go after:
 * The path leading to getting a generally-useful build is lined with tricky booby-traps (e.g., automagic capping of the maximum number of threads and the famous `NO_AFFINITY`).
