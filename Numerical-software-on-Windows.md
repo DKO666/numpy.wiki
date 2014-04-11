@@ -34,17 +34,18 @@ see below.
 #### Microsoft Visual Studio
 
 See [Visual Studio page on Wikipedia](http://en.wikipedia.org/wiki/Microsoft_Visual_Studio).
-This is the platform compiler for Windows.  Express editition is free to
+This is the platform compiler for Windows.  Express edition is free to
 download. Compiles C and C++, but Microsoft does not make a Fortran compiler.
 
 #### Cygwin
 
 [Cygwin](http://www.cygwin.com) is a Unix-like environment on Windows.  It
-includes the full gcc compiler suite and the Unix build tools.  gcc links
-against a C runtime in a Cygwin-specific DLL providing a posix compatibility
-layer.  This can cause problems when different libraries compile against
-different versions of the DLL.  It is easy to run into problems with [multiple
-copies of the DLL](http://cygwin.com/faq.html#faq.using.multiple-copies)
+includes the full GNU compiler collection and the Unix build tools.  gcc
+compilers link against a C runtime in a Cygwin-specific DLL providing a POSIX
+compatibility layer.  This can cause problems when different libraries compile
+against different versions of the DLL.  It is easy to run into problems with
+[multiple copies of the
+DLL](http://cygwin.com/faq.html#faq.using.multiple-copies)
 
 #### MinGW
 
@@ -141,7 +142,8 @@ language wrappers:
   Like MKL and ACML, GotoBLAS2 chooses routines at runtime according to the
   processor. Does not detect modern processors (after 2011).
 * [OpenBLAS](http://www.openblas.net) Fork of GotoBLAS2 updated for newer
-  processors.  Actively merging pull requests(https://github.com/xianyi/OpenBLAS/pulls?direction=desc&page=1&sort=created&state=closed).
+  processors.  [Actively merging pull
+  requests](https://github.com/xianyi/OpenBLAS/pulls?direction=desc&page=1&sort=created&state=closed).
   Some recent worries about bugs and lack of tests on the [numpy mailing
   list](http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069659.html)
   and the [octave
@@ -158,13 +160,23 @@ language wrappers:
   can be badly optimized for a particular processor.  ATLAS is difficult to
   build on Windows, and is [not well optimized for Windows 64
   bit](http://math-atlas.sourceforge.net/atlas_install/node57.html).
+* [BLIS](https://code.google.com/p/blis): "BLIS is a software framework for
+  instantiating high-performance BLAS-like dense linear algebra libraries".
+  BSD license. It can be compiled into a BLAS library. As of writing (April
+  2014) [Windows builds are
+  experimental](https://code.google.com/p/blis/wiki/FAQ#Can_I_build_BLIS_on_Windows_/_Mac_OS_X?).
+  BLIS [does not do run-time hardware
+  detection](https://code.google.com/p/blis/wiki/FAQ#Does_BLIS_automatically_detect_my_hardware?).
+* [COBLAS](https://github.com/rljames/coblas) - "Reference BLAS library in
+  C99", BSD license. A quick look at the code in April 2014 suggested it used
+  very straightforward implementations that are not highly optimized.
 
 ## Fortran
 
 The options for a 64-bit Fortran compiler on Windows are:
 
 * [Cygwin gfortran](http://cygwin.com/cygwin/packages/x86_64/gcc-fortran)
-* MinGW64 gfortran
+* MinGW-w64 gfortran
 * [Intel Fortran](http://software.intel.com/en-us/fortran-compilers).  "From
   $849".  This Intel document on
   [redistribution](http://software.intel.com/sites/default/files/m/d/4/1/d/8/11x_Redistribution_FAQ_Windows.pdf)
@@ -200,7 +212,7 @@ VS](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Vis
 Applications and DLLs have to make sure that they do not use different MSVC
 runtime libraries in the same process.
 
-MinGW-w64 lacks intrinsic support for choosing MSVC runtimes as a gcc option.
+MinGW-w64 lacks intrinsic support for choosing MSVC run-times as a gcc option.
 For example, Python 3.3 was compiled with MSVC 10 (VS 2010). A Python
 extension will be in the same process as Python, and so will also need to link
 against the MSVC 10 run-times.
