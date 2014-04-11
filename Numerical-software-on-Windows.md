@@ -106,8 +106,7 @@ language wrappers:
   Like MKL and ACML, GotoBLAS2 chooses routines at runtime according to the
   processor. Does not detect modern processors (after 2011).
 * [OpenBLAS](http://www.openblas.net) Fork of GotoBLAS2 updated for newer
-  processors.  Appears to have only [three active
-  developers](https://github.com/xianyi/OpenBLAS/blob/develop/CONTRIBUTORS.md).
+  processors.  Actively merging pull requests(https://github.com/xianyi/OpenBLAS/pulls?direction=desc&page=1&sort=created&state=closed).
   Some worries about [bugs and lack of
   tests](http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069659.html).
 * Automatically tuned linear algebra software
