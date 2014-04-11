@@ -1,8 +1,10 @@
 The numerical ecosystem could really use a modern, optionally-multithreaded BLAS under a BSD-like license with a priority on
+
 * Correctness
 * Out-of-the-box single-binary functionality (e.g., runtime kernel selection, runtime thread control)
 * Speed
 * Portability
+
 In roughly that order.
 
 OpenBLAS is currently the library that's closest to providing these things, but there are a number of improvements possible. Fixing these might make some good concrete targets for people to go after:
