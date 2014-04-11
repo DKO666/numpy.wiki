@@ -290,8 +290,11 @@ Octave Windows page says:
 > system, etc). Bear this in mind and don't panic if you get unexpected
 > results.
 
-* There appear to be Octave builds with MinGW, Cygwin and MSVC. The MinGW
-  builds look like they are 32-bit.
+* There appear to be Octave builds with MinGW, Cygwin and MSVC. The current MinGW
+  builds look like they are 32-bit.  Approach seems to be to specify a custom
+  MSYS / MinGW environment via
+  [install.cmd](https://sourceforge.net/p/octave/code/HEAD/tree/trunk/octave-forge/admin/Windows/mingw-w64/dependencies/mingwinstaller/install.cmd)
+  scripts to get dependencies.
 * BLAS is both of (choice of) OpenBLAS and ATLAS
 * It's not clear to me how the MSVC builds deal with Fortran. They may use
   ``f2c`` to convert the Fortran code to C.
