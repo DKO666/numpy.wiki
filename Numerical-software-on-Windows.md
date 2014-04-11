@@ -27,6 +27,42 @@ A selected list:
 All of these need to compile Fortran code and use BLAS / LAPACK libraries -
 see below.
 
+## Background
+
+### Common C compiler collections on Windows
+
+#### Microsoft Visual Studio
+
+See [Visual Studio page on Wikipedia](http://en.wikipedia.org/wiki/Microsoft_Visual_Studio).
+This is the platform compiler for Windows.  Express editition is free to
+download. Compiles C and C++, but Microsoft does not make a Fortran compiler.
+
+#### Cygwin
+
+[Cygwin](http://www.cygwin.com) is a Unix-like environment on Windows.  It
+includes the full gcc compiler suite and the Unix build tools.  gcc links
+against a C runtime in a Cygwin-specific DLL providing a posix compatibility
+layer.  This can cause problems when different libraries compile against
+different versions of the DLL.  It is easy to run into problems with [multiple
+copies of the DLL](http://cygwin.com/faq.html#faq.using.multiple-copies)
+
+#### MinGW
+
+See [MinGW page on Wikipedia](http://en.wikipedia.org/wiki/Mingw).
+
+MinGW is a port of of the GNU compiler collection to Windows that links
+against the Microsoft C runtime libraries.  It is 32-bit only.
+
+#### MinGW-w64
+
+See [MingGW-w64 sourceforge page](http://mingw-w64.sourceforge.net) and
+[section in MinGW wikipedia article](http://en.wikipedia.org/wiki/MinGW#MinGW-w64)
+
+Another port of of the GNU compiler collection to Windows implementing
+multilib (32- and 64- bit compilation from the same compiler).
+
+Much younger than the MinGW project, and under rapid development.
+
 ## BLAS / LAPACK libraries
 
 This is a list of Windows libraries offering BLAS and / or LAPACK with the
@@ -59,9 +95,8 @@ language wrappers:
   MKL linked project under an unmodified open-source license. Open source
   projects often want to allow automated installation without needing
   explicit agreement to license terms, and this would not conform to the MKL
-  license terms.  Even with the modified license, the open-source developer
-  has to take responsibility for legal fees that they are unlikely to be able
-  to pay.
+  license.  Even with the modified license, the open-source developer has to
+  take responsibility for legal fees that they are unlikely to be able to pay.
 
   See discussions about [MKL on numpy mailing
   list](http://numpy-discussion.10968.n7.nabble.com/Windows-wheels-using-MKL-td37097.html)
@@ -107,8 +142,10 @@ language wrappers:
   processor. Does not detect modern processors (after 2011).
 * [OpenBLAS](http://www.openblas.net) Fork of GotoBLAS2 updated for newer
   processors.  Actively merging pull requests(https://github.com/xianyi/OpenBLAS/pulls?direction=desc&page=1&sort=created&state=closed).
-  Some worries about [bugs and lack of
-  tests](http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069659.html).
+  Some recent worries about bugs and lack of tests on the [numpy mailing
+  list](http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069659.html)
+  and the [octave
+  list](http://article.gmane.org/gmane.comp.gnu.octave.maintainers/38746)
 * Automatically tuned linear algebra software
   [ATLAS](http://math-atlas.sourceforge.net/). BSD license.  Uses
   comprehensive tests of parameters on a particular machine to chose from a
@@ -137,6 +174,12 @@ The options for a 64-bit Fortran compiler on Windows are:
   For any of these libraries, terms similar to the MKL license apply - users
   must agree not to reverse engineer the libraries, and you must agree to pay
   for Intel's lawyers if Intel gets sued.
+* [Portland Group Visual Fortran](http://www.pgroup.com/products/pvf.htm).
+  [Free license offer](https://www.pgroup.com/purchase/freepvf.php) for US and
+  German academics until June 30th 2014. License for run-time files is
+  [similar to MKL license](http://www.pgroup.com/doc/LICENSE.txt) making it
+  very unattractive for open source development.  Standard cost appears to be
+  $140 for a single seat Academic license.
 * [Absoft](http://www.fortran.com/products-page) (from $289 academic, $697
   commercial).
 * gfortran from [Fortran tools for
@@ -157,7 +200,7 @@ VS](https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Vis
 Applications and DLLs have to make sure that they do not use different MSVC
 runtime libraries in the same process.
 
-MinGW-64 lacks intrinsic support for choosing MSVC runtimes as a gcc option.
+MinGW-w64 lacks intrinsic support for choosing MSVC runtimes as a gcc option.
 For example, Python 3.3 was compiled with MSVC 10 (VS 2010). A Python
 extension will be in the same process as Python, and so will also need to link
 against the MSVC 10 run-times.
@@ -168,17 +211,16 @@ MSVC runtime you want to link against.
 ## Unix-like build systems
 
 * [Cygwin](http://www.cygwin.com) contains a full range of Unix build tools.
-  However, by default, builds on Cygwin link to a Cygwin-specific DLL
-  providing a posix compatibility layer.  This can cause problems when
-  different libraries compile against different versions of the DLL.  It is
-  easy to run into problems with [multiple copies of the DLL](http://cygwin.com/faq.html#faq.using.multiple-copies)
-* [msys](http://www.mingw.org/wiki/MSYS) provides a build toolchain including
-  the [MinGW](http://www.mingw.org/) set of GNU compiler tools.  MinGW tries
-  to link against Microsoft C run-time libraries.
-* [msys2](http://www.mingw.org/wiki/MSYS2) is the current development version
-  of MSYS, and supports 64-bit compilation using the
-  [MinGW64](http://mingw-w64.sourceforge.net/) 32 and 64-bit GNU compilers.
-  However, it is experimental and changes rapidly.
+* [msys](http://www.mingw.org/wiki/MSYS) is "a collection of GNU utilities
+  such as bash, make, gawk and grep to allow building of applications and
+  programs which depend on traditionally UNIX tools to be present. It is
+  intended to supplement MinGW and the deficiencies of the cmd shell."  MSYS
+  can also be used with MinGW-w64. It contains make and autoconf and a minimal
+  bash shell.
+* [msys2](http://sourceforge.net/projects/msys2) is "an updated, modern
+  version of MSYS, both of which are Cygwin (POSIX compatibility layer) forks
+  with the aim of better interoperability with native Windows software."  It
+  can install MinGW-w64 from its own package manager.
 
 Another option is using cross-compilers like [MXE](http://mxe.cc).  MXE does
 MinGW builds from Linux.
@@ -282,8 +324,10 @@ See [Octave for Windows](http://wiki.octave.org/Octave_for_Microsoft_Windows)
 and [Octave-forge Windows
 directory](https://sourceforge.net/p/octave/code/HEAD/tree/trunk/octave-forge/admin/Windows/).
 
-Octave binary releases are behind Windows compared with Mac (3.6.4 vs 3.8.0). The top of the
-Octave Windows page says:
+Octave [Windows binary releases on the main sourceforge
+site](http://sourceforge.net/projects/octave/files/Octave%20Windows%20binaries/)
+are behind compared with Mac (3.6.4 vs 3.8.0). The top of the Octave Windows
+page says:
 
 > GNU Octave is primarily developed on GNU/Linux and other POSIX conformal
 > systems. The ports of GNU Octave to Windows use different approaches to get
@@ -291,6 +335,13 @@ Octave Windows page says:
 > (eg: dynamic libraries, file paths, permissions, environment variables, GUI
 > system, etc). Bear this in mind and don't panic if you get unexpected
 > results.
+
+There is a [current Octave build for
+windows](http://article.gmane.org/gmane.comp.gnu.octave.maintainers/38124)
+using the [MXE cross compiler](http://mxe.cc).
+
+Tools, BLAS and Fortran use are a little confusing across the range of Octave
+builds:
 
 * There appear to be Octave builds with MinGW, Cygwin and MSVC. The current
   MinGW builds look like they are 32-bit.  Approach seems to be to specify a
