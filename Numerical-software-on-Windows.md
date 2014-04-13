@@ -37,6 +37,10 @@ See [Visual Studio page on Wikipedia](http://en.wikipedia.org/wiki/Microsoft_Vis
 This is the platform compiler for Windows.  Express edition is free to
 download. Compiles C and C++, but Microsoft does not make a Fortran compiler.
 
+See [MSVC and
+Python](http://matthew-brett.github.io/pydagogue/python_msvc.html) for a list
+of MS Visual C versions and download links.
+
 #### Cygwin
 
 [Cygwin](http://www.cygwin.com) is a Unix-like environment on Windows.  It
