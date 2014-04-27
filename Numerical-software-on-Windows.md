@@ -229,6 +229,10 @@ The options for a 64-bit Fortran compiler on Windows are:
 * [NAG Fortran builder](http://www.nag.com/nagware/NP/fortranbuilder.asp)
 * [Lahey Fortran](http://www.lahey.com/lf75/lf75.htm) - from $175 for
   an educational license for Lahey / GNU Fortran.
+* [Simply Fortran](http://packages.simplyfortran.com) - GNU Fortran with an
+  IDE and package manager.  It is free to download, but will disable some of
+  the features of the IDE [after 30 days](http://simplyfortran.com/download)
+  unless you register. Registration costs $99.
 
 If all Fortran code is compatible with Fortran 77, it is also possible to
 compile the Fortran code with a C compiler by converting the Fortran code to C
