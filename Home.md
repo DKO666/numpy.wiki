@@ -9,4 +9,6 @@ Old content is available [here](http://projects.scipy.org/numpy).  Current infor
 # Windows build issues
 
 * [[Numerical software on Windows]]
+* [[Mingw w64 FAQ]]
+* [[Mingw static toolchain]]
 * See also [[BLAS desiderata]]
