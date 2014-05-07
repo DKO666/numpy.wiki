@@ -9,13 +9,15 @@ Notes for Numpy on Windows
 About DLLs
 **********
 
-DLLs are a problem for general windows builds because, by default, if a Python
-extension loads a DLL called ``runtime.dll``, then any other extension trying to
-load something called ``runtime.dll`` with get the first-loaded version.  If
-these two DLLs are not the same, this can cause nasty crashes, and crashes that
-depend on the order in which the two extensions get loaded.
+On Windows, Python extension modules have file extensions ``.pyd`` as in ``myextension.pyd``.
 
-The DLLs also need to be found when the Python extension gets loaded.
+DLLs are a problem for general windows builds because, by default, if a Python
+extension (``.pyd``) loads a DLL called ``runtime.dll``, then any other pyd extension trying to
+load something called ``runtime.dll`` will get the first-loaded version.  If
+these two DLLs are not the same, this can cause nasty crashes, and crashes that
+depend on the order in which the two pyd extensions get loaded.
+
+We also need to make sure that the DLLs we need can be found when the Python extension gets loaded.
 
 When Python loads an extension, it does it using the Windows ``LoadLibraryEx``
 call, like this::
@@ -32,18 +34,18 @@ directory containing the extension (directory containing ``extension_path``)
 
 Specifically, if you do::
 
-    >>> import myextension
+    >>> import mypackage.myextension
 
 and ``myextension.pyd`` is in ``c:\Python27\Lib\site-packages\mypackage``, and
 ``myextension.dll`` loads ``runtime.dll``, then Windows will look for
 ``runtime.dll`` first in ``c:\Python27\Lib\site-packages\mypackage``.
 
-A common situation is that you want to pull needed DLLs in one directory, but
-that extension loading these DLLs are all over the file tree.
+A common situation is that you want to put all needed DLLs in one directory, but
+there are extensions loading these DLLs are all over the file tree.
 
 For example, default builds of scipy using Mingw-w64 will depend on gcc and
-gfortran run-time DLLs from several places in the scipy package tree. In that
-case we may want to have a directory ``dlls`` in the Scipy tree containing these
+gfortran run-time DLLs. There will be extensions needing these DLLs in several places in the scipy package tree. In that
+case we may want to have a single directory called ``dlls`` in the Scipy tree containing these
 DLLs.  We can put this directory on the DLL search path with DLL path tricks
 used in `this ctypes code fragment
 <https://pytools.codeplex.com/workitem/1627>`_ (thanks to Steve Dower for the
