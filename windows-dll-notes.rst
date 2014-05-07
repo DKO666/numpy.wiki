@@ -9,15 +9,33 @@ Notes for Numpy on Windows
 About DLLs
 **********
 
-On Windows, Python extension modules have file extensions ``.pyd`` as in ``myextension.pyd``.
+On Windows, Python extension modules have file extensions ``.pyd`` as in
+``myextension.pyd``.
 
-DLLs are a problem for general windows builds because, by default, if a Python
-extension (``.pyd``) loads a DLL called ``runtime.dll``, then any other pyd extension trying to
-load something called ``runtime.dll`` will get the first-loaded version.  If
-these two DLLs are not the same, this can cause nasty crashes, and crashes that
-depend on the order in which the two pyd extensions get loaded.
+DLLs are a problem for general windows builds because it can be tricky making
+sure your extension gets the right DLL.
 
-We also need to make sure that the DLLs we need can be found when the Python extension gets loaded.
+Imagine you have a package like this::
+
+    mypackage/
+        myextension.pyd
+        runtime.dll
+    yourpackage/
+        yourextension.pyd
+        runtime.dll
+
+``myextension.pyd`` depends on my version of ``runtime.dll``, and
+``yourextension.pyd`` depends on your version of ``runtime.dll``.
+
+But, when I do: ``>>> import mypackage.myextension``, then ``myextension.pyd``
+gets loaded, as does my copy of ``runtime.dll``.  When I then do ``>>> import
+yourpackage.yourextension``, Windows sees that we already have a copy of
+``runtime.dll``, so doesn't load your copy of ``runtime.dll``.  If these two
+DLLs are not the same, this can cause nasty crashes, and crashes that depend on
+the order in which the two pyd extensions get loaded.
+
+We also need to make sure that the DLLs we need can be found when the Python
+extension gets loaded.
 
 When Python loads an extension, it does it using the Windows ``LoadLibraryEx``
 call, like this::
