@@ -9,6 +9,7 @@ See `Usage share of operating systems
 
 Here are some OS stats from web clients:
 
+=============== ============ ===== ====  ===== ==== ====
 Source          Date         8/8.1 7     Vista XP    <XP
 =============== ============ ===== ====  ===== ==== ====
 Netmarketshare_   April 2014 13.3  53.7  3.1   28.6 1.2
@@ -18,17 +19,12 @@ Netmarketshare_   April 2014 13.3  53.7  3.1   28.6 1.2
 Wikimedia_        April 2014 15.2  64.0  4.4   16.2 0.2
 =============== ============ ===== ====  ===== ==== ====
 
-13.3  53.7   3.1  28.6   1.2
-15.5  62.3   4.1  18.1   0.1
-19.6  68.7   1.5   9.9   0.2
-11.4  61.5   6.7  20.5   0. 
-15.2  64.    4.4  16.2   0.2
-
 The game site Steam has a `hardware survey
 <http://store.steampowered.com/hwsurvey?platform=pc>`_ with these numbers for
 April 2014:
 
-                8/8.1 7     Vista XP    <XP
+=============== ===== ====  ===== ==== ====
+32 or 64 bits?  8/8.1 7     Vista XP    <XP
 =============== ===== ====  ===== ==== ====
 32 + 64 bits    24.8  65.5  3.6   6.0  0.1
 32 bits          0.9  13.0  1.2   5.7  0.1
