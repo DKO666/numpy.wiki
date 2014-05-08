@@ -124,6 +124,8 @@ You can specify exactly which DLLs get loaded for any executable using
 `side by side assemblies
 <http://msdn.microsoft.com/en-us/library/windows/desktop/dd408052(v=vs.85).aspx>`_.
 
+These are often abbreviated to SxS.
+
 Some useful links:
 
 * `MS overview of side by side assemblies
@@ -136,11 +138,14 @@ Some useful links:
   <http://blogs.msdn.com/b/nikolad/archive/2005/06/05/425359.aspx>`_
 * `Shared assemblies <http://msdn.microsoft.com/en-us/library/aa375996.aspx>`_
 * `Private assemblies <http://msdn.microsoft.com/en-us/library/aa375674.aspx>`_
+* `Private assemblies, again <http://msdn.microsoft.com/en-us/library/ff951638(v=vs.85).aspx>`)
 * A couple of useful posts on side-by-side assemblies and manifests on the
   Visual Studio for Python forum:
 
   * http://social.msdn.microsoft.com/Forums/vstudio/en-US/8aa6eb67-5429-41bf-bacb-3b6423e8edd1/vc-load-different-versions-of-the-dll-in-the-same-application?forum=vcgeneral
   * http://social.msdn.microsoft.com/Forums/vstudio/en-US/b3eaa07f-7f92-4693-8aa1-b8fee0b92d2f/cannot-load-2-dlls-with-same-name-but-different-versions?forum=vcgeneral
+* Useful careful set of `SxS definitions <http://binglongx.wordpress.com/2009/11/18/dll-manifest-assembly-search-path>`_
+* On `Application manifests <http://msdn.microsoft.com/en-us/library/aa374191.aspx>`_
 
 **************************
 Analyzing DLL dependencies
