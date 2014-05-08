@@ -120,9 +120,9 @@ are from the document above):
 Side by side assemblies
 ***********************
 
-You can specify exactly which DLLs get loaded for any executable using `side
-  by side assemblies
-  <http://msdn.microsoft.com/en-us/library/windows/desktop/dd408052(v=vs.85).aspx>`_.
+You can specify exactly which DLLs get loaded for any executable using
+`side by side assemblies
+<http://msdn.microsoft.com/en-us/library/windows/desktop/dd408052(v=vs.85).aspx>`_
 
 Some useful links:
 
