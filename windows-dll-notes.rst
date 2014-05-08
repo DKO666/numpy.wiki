@@ -122,7 +122,7 @@ Side by side assemblies
 
 You can specify exactly which DLLs get loaded for any executable using
 `side by side assemblies
-<http://msdn.microsoft.com/en-us/library/windows/desktop/dd408052(v=vs.85).aspx>`_
+<http://msdn.microsoft.com/en-us/library/windows/desktop/dd408052(v=vs.85).aspx>`_.
 
 Some useful links:
 
@@ -136,6 +136,18 @@ Some useful links:
   <http://blogs.msdn.com/b/nikolad/archive/2005/06/05/425359.aspx>`_
 * `Shared assemblies <http://msdn.microsoft.com/en-us/library/aa375996.aspx>`_
 * `Private assemblies <http://msdn.microsoft.com/en-us/library/aa375674.aspx>`_
+* A couple of useful posts on side-by-side assemblies and manifests on the
+  Visual Studio for Python forum:
+
+  * http://social.msdn.microsoft.com/Forums/vstudio/en-US/8aa6eb67-5429-41bf-bacb-3b6423e8edd1/vc-load-different-versions-of-the-dll-in-the-same-application?forum=vcgeneral
+  * http://social.msdn.microsoft.com/Forums/vstudio/en-US/b3eaa07f-7f92-4693-8aa1-b8fee0b92d2f/cannot-load-2-dlls-with-same-name-but-different-versions?forum=vcgeneral
+
+**************************
+Analyzing DLL dependencies
+**************************
+
+* DLL loading analysis with `dependency walker
+  <http://www.dependencywalker.com/faq.html>`_
 
 ***********
 Python DLLs
@@ -202,19 +214,11 @@ fragment, Carl Kleffner for finding it).
 
 Some unsorted links that also seemed useful:
 
-* DLL loading analysis with `dependency walker
-  <http://www.dependencywalker.com/faq.html>`_
-* Discussion of `DLL options for the Glasgow Haskell Compiler
-  <https://ghc.haskell.org/trac/ghc/wiki/DynamicByDefault/Windows>`_
-* A couple of useful posts on side-by-side assemblies and manifests on the
-  Visual Studio for Python forum:
-
-  * http://social.msdn.microsoft.com/Forums/vstudio/en-US/8aa6eb67-5429-41bf-bacb-3b6423e8edd1/vc-load-different-versions-of-the-dll-in-the-same-application?forum=vcgeneral
-  * http://social.msdn.microsoft.com/Forums/vstudio/en-US/b3eaa07f-7f92-4693-8aa1-b8fee0b92d2f/cannot-load-2-dlls-with-same-name-but-different-versions?forum=vcgeneral
-
 **********************
 Numpy and Windows DLLs
 **********************
 
 * `Discussion of gfortran and DLLs on Windows
   <https://github.com/scipy/scipy/issues/2829>`_
+* Discussion of `DLL options for the Glasgow Haskell Compiler
+  <https://ghc.haskell.org/trac/ghc/wiki/DynamicByDefault/Windows>`_
