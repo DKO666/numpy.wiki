@@ -6,8 +6,8 @@ Python and DLLs on Windows
 DLL loading
 ***********
 
-A DLL can load can be *implicit* or *explicit* (see `DLL linking
-<http://msdn.microsoft.com/en-us/library/9yd93633.aspx>`_.
+Loading a DLL can be *implicit* or *explicit* (see `DLL linking
+<http://msdn.microsoft.com/en-us/library/9yd93633.aspx>`_).
 
 *Implicit* loading is also called *static* loading or *load-time* linking.  An
 executable (``.exe`` or other ``.dll``) has been compiled against the DLL, using
@@ -98,14 +98,14 @@ are from the document above):
   In particular, this means you can add multiple paths to the search order with
   several calls to ``AddDllDirectory(new_path)`` etc (see `AddDllDirectory API
   doc
-  <http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513(v=vs.85).aspx>`_.
+  <http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513(v=vs.85).aspx>`_).
 
 * If you call ``LoadLibraryEx("c:\path\to\my.dll")`` with the
   ``LOAD_WITH_ALTERED_SEARCH_PATH`` flag, then, for executables resolved on that
   call, Windows replaces the "Directory containing the loading application"
-  above with the directory containing the DLL - here ``c:\path\to``).
+  above with the directory containing the DLL - here ``c:\path\to``.
 * You can force Windows to look first for DLLs in the directory containing the
-  loading application, but making a `redirection file
+  loading application, by making a `redirection file
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ms682600%28v=vs.85%29.aspx>`_.
   Thus, if the application is ``c:\path\myapp.exe``, and you have an (empty)
   redirection file called ``c:\path\myapp.exe.local`` then, any DLLs loaded by
@@ -113,7 +113,7 @@ are from the document above):
   absolute DLL paths given to ``LoadLibrary`` or ``LoadLibraryEx``.  The search
   order is otherwise modified as above.  Known (named Windows) DLLs can't be
   redirected in this way.  Any such redirection is ignored if the application
-  has a side by side assembly manifest (see below)
+  has a side by side assembly manifest (see below).
 
 
 ***********************
