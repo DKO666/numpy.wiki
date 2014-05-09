@@ -249,7 +249,7 @@ two types of assemblies have the same structure, but a shared assembly may be
 shared between different applications and must be installed in a special
 "WinSxS" directory at ``%windows%\winsxs``. These assemblies have to be
 installed with a Windows installer.  A private assembly is an assembly included
-with your application, and just consists of files in your application folder.
+inside your application, and consists of files in your application folder.
 
 Telling an executable to use a SxS assembly
 ===========================================
