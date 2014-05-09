@@ -41,21 +41,30 @@ This problem is sometimes called `DLL hell
 Let's say your executable links implicitly to ``myuseful.dll``.  How does
 Windows know where to look for ``myuseful.dll``?
 
-By default, Windows uses the `dynamic link library search order
-<http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586%28v=vs.85%29.aspx>`_.
+By default, Windows uses the `dynamic link library search order`_.
 
-The default DLL search order for desktop applications on Windows 7 and later
-is:
+.. _dynamic link library search order:
+   http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586%28v=vs.85%29.aspx
 
-#. Directory containing the loading application
-#. System directory (e.g. ``C:\Windows\System32``)
-#. 16 bit system directory
-#. Windows directory (e.g. ``C:\Windows``)
-#. Current directory
-#. Directories listed in PATH environment variable
+Here is the default DLL search order for desktop applications on Windows XP SP2 and
+later.  The words in parentheses are abbreviations I'll use later in the
+document.
 
-There are various exceptions and ways of tuning this order, which are (quotes
-are from the document above):
+#. Directory containing the loading EXE application (``load-exe``)
+#. System directory (e.g. ``C:\Windows\System32``) (``sys``)
+#. 16 bit system directory (``sys16``)
+#. Windows directory (e.g. ``C:\Windows``) (``win``)
+#. Current directory (``pwd``)
+#. Directories listed in PATH environment variable (``env-paths``)
+
+For reasons that will become clearer, call this the Safe Standard Search Order
+(S3O).
+
+We can use the abbreviations to describe this search order as ``load-exe, sys,
+sys16, win, pwd, env-paths``.
+
+There are various exceptions and ways of tuning SS3O, which are (quotes are from
+the document above):
 
 * Previous loading of a DLL with the same module name:
 
@@ -63,12 +72,18 @@ are from the document above):
    uses the loaded DLL, no matter which directory it is in. The system does not
    search for the DLL.
 
-* Known Windows DLLs are loaded from the system and not searched for
-* The order above is when "safe DLL search mode" is enabled via a entry in the
-  Windows registry.  It is "enabled" by default on Windows Vista and later, but
-  disabled by default on XP.  If safe search mode is disabled, the current
-  directory gets searched after the directory containing the loading
-  application, rather than after the Windows directory.
+* Windows has a list of "Known DLL" names maintained in the registry. DLLs names
+  matching any of the known names are loaded from the system and not searched
+  for using S3O.
+* The "safe" in "Safe Standard Search Order" refers to "safe DLL search mode".
+  This mode is enabled via a entry in the Windows registry. It is enabled by
+  default in all versions of Windows from XP SP2, but disabled on previous
+  versions of XP. If safe search mode is disabled, the current directory gets
+  searched after the directory containing the loading application, rather than
+  after the Windows directory. Using the abbreviations, this gives the search
+  order ``load-exe, pwd, sys, sys16, win, env-paths``.  (See `loadlibrary
+  explorer`_ for tests that suggest that enabling safe mode does not in fact
+  work, at least for XP SP2).
 * You can add a single path to the DLL search order by calling the
   ``SetDllDirectory(new_path)`` function.  This inserts ``new_path`` into the
   search order before the System directory in the sequence
@@ -76,12 +91,16 @@ are from the document above):
   `SetDllDirectory API doc
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ms686203(v=vs.85).aspx>`_.
   This mode stays in place until specifically disabled by a call
-  ``SetDllDirectory(NULL)``.
-* You can affect search order using the ``LOAD_LIBRARY_SEARCH`` flags, in
-  systems that support them (updated Vista and above). You can either pass these
-  flags to ``LoadLibraryEx`` to affect one call, or use
-  ``SetDefaultDllDirectories`` to set the default flags for the process.  See
-  `LoadLibraryEx API doc
+  ``SetDllDirectory(NULL)``.  With the abbreviations this gives ``load-exe,
+  new_path, sys, sys16, win, env-paths``.  This order applies regardless of the
+  setting for "safe search".
+* You can specify an exact search order using the ``LOAD_LIBRARY_SEARCH_*``
+  flags, in systems that support them. Support for this API arrived in 2011 via
+  a security update to Vista and later called KB2533623_. A version of this
+  update seems be present on a routinely updated copy of Windows 7 that I have.
+  Using this API, you can either pass ``LOAD_LIBRARY_SEARCH_*`` flags to
+  ``LoadLibraryEx`` to affect one call, or use ``SetDefaultDllDirectories`` to
+  set the default flags for the process.  See `LoadLibraryEx API doc
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179(v=vs.85).aspx>`_
   for detail.  Flags are:
 
@@ -95,26 +114,42 @@ are from the document above):
     directory as the DLL to be loaded. This works when passing an absolute DLL
     path to ``LoadLibraryEx``.
 
-  In particular, this means you can add multiple paths to the search order with
-  several calls to ``AddDllDirectory(new_path)`` etc (see `AddDllDirectory API
-  doc
-  <http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513(v=vs.85).aspx>`_).
+  This means you can add multiple paths to the search order with
+  several calls to ``AddDllDirectory(new_path)`` etc (see `AddDllDirectory
+  API`_). Most unfortunately, the search order is undefined within the directories
+  you added with ``AddDllDirectory`` - see `AddDllDirectory API`_.
 
-* If you call ``LoadLibraryEx("c:\path\to\my.dll")`` with the
+  If you specify any of these ``LOAD_LIBRARY_SEARCH_*`` flags in a particular
+  ``LoadLibraryEx`` call, or via ``SetDefaultDllDiectories``, then Windows only
+  searches the directories you specified with the flags, and does otherwise
+  search the S3O directories.
+* ``LOAD_WITH_ALTERED_SEARCH_PATH``: If you call
+  ``LoadLibraryEx("c:\path\to\my.dll")`` with the
   ``LOAD_WITH_ALTERED_SEARCH_PATH`` flag, then, for executables resolved on that
-  call, Windows replaces the "Directory containing the loading application"
-  above with the directory containing the DLL - here ``c:\path\to``.
+  call, Windows replaces the ``load-exe`` path with the directory containing the
+  DLL - here ``c:\path\to``.  Call this the ``load-dll`` path. Using
+  abbreviations this gives ``load-dll, sys, sys16, win, pwd, env-paths`` in the
+  default safe-search-enabled mode, and ``load-dll, pwd, sys, sys16, win,
+  env-paths`` when safe-search is disabled.  (This is what the documentation
+  says, but the author of `loadlibrary explorer`_ claims that, in fact, if
+  ``c:\path\to\my.dll`` does not exist, the call fails and and the other paths
+  do not get searched, at least on XP SP2).
 * You can force Windows to look first for DLLs in the directory containing the
-  loading application, by making a `redirection file
-  <http://msdn.microsoft.com/en-us/library/windows/desktop/ms682600%28v=vs.85%29.aspx>`_.
-  Thus, if the application is ``c:\path\myapp.exe``, and you have an (empty)
-  redirection file called ``c:\path\myapp.exe.local`` then, any DLLs loaded by
-  ``myapp.exe`` will first be looked for in ``c:\path`` regardless of any
-  absolute DLL paths given to ``LoadLibrary`` or ``LoadLibraryEx``.  The search
-  order is otherwise modified as above.  Known (named Windows) DLLs can't be
-  redirected in this way.  Any such redirection is ignored if the application
-  has a side by side assembly manifest (see below).
+  loading application, by making a `redirection file`_ Thus, if the application
+  is ``c:\path\myapp.exe``, and you have an (empty) redirection file called
+  ``c:\path\myapp.exe.local`` then, any DLLs loaded by ``myapp.exe`` will first
+  be looked for in ``c:\path`` regardless of any absolute DLL paths given to
+  ``LoadLibrary`` or ``LoadLibraryEx``.  The search order is otherwise modified
+  as above.  "Known" DLLs can't be redirected in this way.  Any such redirection
+  is ignored if the application has a side by side assembly manifest (see
+  below). Also see `loadlibrary explorer`_ for dissent as to whether this
+  redirection actually works, at least for XP SP2.
 
+.. _LoadLibraryEx API: http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179(v=vs.85).aspx
+.. _AddDllDirectory API: http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513(v=vs.85).aspx
+.. _KB2533623: http://support.microsoft.com/kb/2533623
+.. _redirection file: http://msdn.microsoft.com/en-us/library/windows/desktop/ms682600%28v=vs.85%29.aspx
+.. _loadlibrary explorer: http://www.flounder.com/loadlibrary_explorer.htm
 
 ***********************
 Side by side assemblies
@@ -332,4 +367,5 @@ Numpy and Windows DLLs
   <https://github.com/scipy/scipy/issues/2829>`_
 * Discussion of `DLL options for the Glasgow Haskell Compiler
   <https://ghc.haskell.org/trac/ghc/wiki/DynamicByDefault/Windows>`_
-* `Loading a DLL from memory rather than disk <https://github.com/fancycode/MemoryModule>`_
+* `Loading a DLL from memory rather than disk
+  <https://github.com/fancycode/MemoryModule>`_
