@@ -64,6 +64,9 @@ See `analyze_crashes.py
 
 So we appear to be at about one percent non-SSE2 machines for Firefox crashes.
 
+The `Steam hardware survey <http://store.steampowered.com/hwsurvey>`_ has 99.96%
+of users with SSE2 in April 2014.
+
 .. _Netmarketshare: http://www.netmarketshare.com
 .. _w3 schools: http://www.w3schools.com/browsers/browsers_os.asp
 .. _Statcounter: http://gs.statcounter.com
