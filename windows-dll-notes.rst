@@ -72,9 +72,13 @@ the document above):
    uses the loaded DLL, no matter which directory it is in. The system does not
    search for the DLL.
 
+  Preference for an already-loaded DLL of the same name can only be avoided by
+  using application manifests and :ref:`side-by-side- assemblies`.
+
 * Windows has a list of "Known DLL" names maintained in the registry. DLLs names
   matching any of the known names are loaded from the system and not searched
-  for using S3O.
+  for using S3O.  Again, this always occurs unless you override the DLL by using
+  :ref:`side-by-side-assemblies`.
 * The "safe" in "Safe Standard Search Order" refers to "safe DLL search mode".
   This mode is enabled via a entry in the Windows registry. It is enabled by
   default in all versions of Windows from XP SP2, but disabled on previous
@@ -151,6 +155,8 @@ the document above):
 .. _redirection file: http://msdn.microsoft.com/en-us/library/windows/desktop/ms682600%28v=vs.85%29.aspx
 .. _loadlibrary explorer: http://www.flounder.com/loadlibrary_explorer.htm
 
+.. _side-by-side-assemblies:
+
 ***********************
 Side by side assemblies
 ***********************
@@ -180,6 +186,23 @@ information says "I have ``myruntime.dll``".  We then tell ``mylib.dll`` that it
 depends on this SxS assembly.  When ``mylib.dll`` tries to load
 ``myruntime.dll`` it will first look in the SxS assembly, find this copy of
 ``myruntime.dll`` and use that.
+
+Summary
+=======
+
+You use SxS assemblies like this:
+
+* The loading executable has an `application manifest`_. Let's say the loading
+  executable wants to load a DLL called ``myruntime.dll``
+* The application manifest for the executable declares that the executable
+  depends on a named assembly, say ``MyAssembly``
+* The system looks for this assembly using the `assembly search order`_
+* The system is looking for an `assembly manifest`_ with a matching name
+  (``MyAssembly`` in our example). The assembly manifest declares the resources
+  (including DLLs) included in the named assembly.
+* If the assembly manifest (here for ``MyAssembly``) has an entry for
+  (here) ``myruntime.dll``, then the system loads the copy referenced by the
+  assembly, ignoring all others, including copies previously loaded.
 
 Making an SxS assembly
 ======================
