@@ -263,7 +263,8 @@ Because an EXE can't have an *assembly* manifest as well as an *application*
 manifest, the resource ID for an application manifest embedded in an EXE is 1.
 A DLL *can* have an assembly manifest as well as an application manifest,
 because the DLL might depend on other assemblies.  Therefore the resource ID for
-an application manifest embedded in a DLL is 2 (see `DLLs and resource ID 2
+an *assembly* manifest embedded in a DLL is 1, and the resource ID for an
+*application* manifest embedded in a DLL is 2 (see `DLLs and resource ID 2
 manifests <http://blogs.msdn.com/b/jonwis/archive/2006/01/17/514192.aspx>`_).
 
 When Windows loads the executable file, it looks for an application manifest.
@@ -373,8 +374,7 @@ See: http://hg.python.org/cpython/file/3a1db0d2747e/Python/dynload_win.c#l195
 
 ``LOAD_WITH_ALTERED_SEARCH_PATH`` causes Windows to look for DLLs first in the
 directory containing the extension (directory containing ``extension_path``)
-(see `DLL search path
-<http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586(v=vs.85).aspx>`_)
+(see above).
 
 Specifically, if you do::
 
@@ -388,12 +388,12 @@ A common situation is that you want to put all needed DLLs in one directory, but
 there are extensions loading these DLLs are all over the file tree.
 
 For example, default builds of scipy using Mingw-w64 will depend on gcc and
-gfortran run-time DLLs. There will be extensions needing these DLLs in several places in the scipy package tree. In that
-case we may want to have a single directory called ``dlls`` in the Scipy tree containing these
-DLLs.  We can put this directory on the DLL search path with DLL path tricks
-used in `this ctypes code fragment
-<https://pytools.codeplex.com/workitem/1627>`_ (thanks to Steve Dower for the
-fragment, Carl Kleffner for finding it).
+gfortran run-time DLLs. There will be extensions needing these DLLs in several
+places in the scipy package tree. In that case we may want to have a single
+directory called ``dlls`` in the Scipy tree containing these DLLs.  We can put
+this directory on the DLL search path with DLL path tricks used in `this ctypes
+code fragment <https://pytools.codeplex.com/workitem/1627>`_ (thanks to Steve
+Dower for the fragment, Carl Kleffner for finding it).
 
 Some unsorted links that also seemed useful:
 
