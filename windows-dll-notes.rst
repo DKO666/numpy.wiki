@@ -126,26 +126,131 @@ You can specify exactly which DLLs get loaded for any executable using
 
 These are often abbreviated to SxS.
 
-Some useful links:
+The terminology of SxS can be very confusing. To help, here is a careful set of
+`SxS definitions
+<http://binglongx.wordpress.com/2009/11/18/dll-manifest-assembly-search-path>`_
+
+An "executable" in the following can be a DLL or an EXE (``.exe``).
+
+Let us say we have a DLL called ``mylib.dll``.  ``mylib.dll`` can get loaded by
+any of several applications, so doesn't have any control over libraries loaded
+previously. In turn, ``mylib.dll`` will load another DLL called
+``myruntime.dll``.  We want to make sure that ``mylib.dll`` loads exactly this
+``myruntime.dll`` regardless of any whether any other DLL called
+``myruntime.dll`` has already been loaded, and regardless of whether there is
+another ``myruntime.dll`` somewhere else on the DLL search path.
+
+We do this by including ``myruntime.dll`` in a SxS assembly. The SxS assembly
+information says "I have ``myruntime.dll``".  We then tell ``mylib.dll`` that it
+depends on this SxS assembly.  When ``mylib.dll`` tries to load
+``myruntime.dll`` it will first look in the SxS assembly, find this copy of
+``myruntime.dll`` and use that.
+
+Making an SxS assembly
+======================
+
+You make a SxS by creating an `assembly manifest`_.
+
+The *assembly manifest* is some XML that describes the assembly.  The assembly
+is a collection of resources - typically one or more DLL files.  The XML can be
+wrtten to a file with a suitable filename (see below).  If the assembly consists
+of a single DLL, the assembly manifest can be instead be embedded in the DLL
+file as a resource - see `embedding a manifest`_.  An embedded assembly manifest
+is always resource ID 1 in a DLL.
+
+In our example, the assembly manifest XML can be written as a file
+``mylib_assembly.manifest``.  The file name matches the name of the assembly
+that executables will use in their *application manifests* (see below).  The
+same XML can also be embedded into ``mylib.dll`` as a resource at ID 1.
+
+See the notes on "File name syntax" in `assembly manifest`_ for some
+complications of naming an assembly manifest file. These complications (from the
+`assembly searching sequence`_) explain why you can't use ``mylib.manifest`` as
+a name for your manifest file in this case.
+
+There's an example assembly manifest at the bottom of the `assembly manifest`_
+page.
+
+An assembly may either be a `shared assembly`_ or a `private assembly`_.  The
+two types of assemblies have the same structure, but a shared assembly may be
+shared between different applications and must be installed in a special
+"WinSxS" directory at ``%windows%\winsxs``. These assemblies have to be
+installed with a Windows installer.  A private assembly is an assembly included
+with your application, and just consists of files in your application folder.
+
+Telling an executable to use a SxS assembly
+===========================================
+
+An executable indicates that it is using a SxS assembly by using an `application
+manifest`_. The application manifest is some XML that expresses the dependency
+of the executable file on a particular SxS assembly.
+
+The XML can be a separate file or embedded as a resource in the executable.
+Because an EXE can't have an *assembly* manifest as well as an *application*
+manifest, the resource ID for an application manifest embedded in an EXE is 1.
+A DLL *can* have an assembly manifest as well as an application manifest,
+because the DLL might depend on other assemblies.  Therefore the resource ID for
+an application manifest embedded in a DLL is 2 (see `DLLs and resource ID 2
+manifests <http://blogs.msdn.com/b/jonwis/archive/2006/01/17/514192.aspx>`_).
+
+When Windows loads the executable file, it looks for an application manifest.
+If it finds one, it creates a new `activation context`_.  It then looks for and
+loads DLLs within this new context, so that the loading is independent of the
+calling context.  This is what allows us (in our example) to make sure that our
+own ``myruntime.dll`` gets loaded instead of using - say - a DLL with the same
+name that has already been loaded.
+
+The application manifest specifies names of assemblies that the executable
+depends on.  With these names, Windows searches for the actual assemblies, using
+the `assembly searching sequence`_.
+
+There's an example application manifest at the bottom of the `application
+manifest`_ page.
+
+.. _application manifest: http://msdn.microsoft.com/en-us/library/aa374191.aspx
+.. _assembly manifest: http://msdn.microsoft.com/en-us/library/aa374219(v=vs.85).aspx
+.. _embedding a manifest: http://msdn.microsoft.com/en-us/library/ms235591.aspx
+.. _mt.exe: http://msdn.microsoft.com/en-us/library/aa375649(VS.85).aspx
+.. _activation context: http://msdn.microsoft.com/en-us/library/aa374153(v=vs.85).aspx
+.. _assembly searching sequence: http://msdn.microsoft.com/en-us/library/aa374224(v=vs.85).aspx
+.. _private assembly: http://msdn.microsoft.com/en-us/library/ff951638(v=vs.85).aspx
+.. _shared assembly: http://msdn.microsoft.com/en-us/library/aa375996.aspx
+
+Expanding the search path for assemblies
+========================================
+
+You may have noticed from the `assembly searching sequence`_ that private
+assemblies must generally be in the directory of the executable that depends on
+them.  In fact you can extend the search for assemblies by making an extra
+`application configuration file`_ and adding a ``probing`` element with a
+``privatePath`` attribute.  This allows you to specify relative paths with up to
+two levels of ``..`` in which to search for assemblies.  Unfortunately, this
+feature
+
+    is unavailable on systems earlier than Windows Server 2008 R2 and Windows 7
+
+(see `application configuration file`_).  There is an example configuration file
+in this `stackoverflow answer on SxS searching
+<http://stackoverflow.com/questions/10389197/can-i-modify-the-side-by-side-assembly-search-sequence>`_.
+
+.. _application configuration file: http://msdn.microsoft.com/en-us/library/aa374182.aspx
+
+Some useful links
+=================
 
 * `MS overview of side by side assemblies
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ff951640(v=vs.85).aspx>`_
 * `Side by side assembly page on Wikipedia
   <http://en.wikipedia.org/wiki/Side-by-side_assembly>`_
-* `DLLs and resource ID 2 manifests
-  <http://blogs.msdn.com/b/jonwis/archive/2006/01/17/514192.aspx>`_
-* `nmake exanples for embedding manifests
-  <http://blogs.msdn.com/b/nikolad/archive/2005/06/05/425359.aspx>`_
-* `Shared assemblies <http://msdn.microsoft.com/en-us/library/aa375996.aspx>`_
-* `Private assemblies <http://msdn.microsoft.com/en-us/library/aa375674.aspx>`_
-* `Private assemblies, again <http://msdn.microsoft.com/en-us/library/ff951638(v=vs.85).aspx>`)
+* `Blog on application manifests
+  <http://blogs.msdn.com/b/patricka/archive/2009/12/09/answers-to-several-application-manifest-mysteries-and-questions.aspx>`_
 * A couple of useful posts on side-by-side assemblies and manifests on the
   Visual Studio for Python forum:
 
   * http://social.msdn.microsoft.com/Forums/vstudio/en-US/8aa6eb67-5429-41bf-bacb-3b6423e8edd1/vc-load-different-versions-of-the-dll-in-the-same-application?forum=vcgeneral
   * http://social.msdn.microsoft.com/Forums/vstudio/en-US/b3eaa07f-7f92-4693-8aa1-b8fee0b92d2f/cannot-load-2-dlls-with-same-name-but-different-versions?forum=vcgeneral
-* Useful careful set of `SxS definitions <http://binglongx.wordpress.com/2009/11/18/dll-manifest-assembly-search-path>`_
-* On `Application manifests <http://msdn.microsoft.com/en-us/library/aa374191.aspx>`_
+* `nmake exanples for embedding manifests
+  <http://blogs.msdn.com/b/nikolad/archive/2005/06/05/425359.aspx>`_
 
 **************************
 Analyzing DLL dependencies
@@ -227,3 +332,4 @@ Numpy and Windows DLLs
   <https://github.com/scipy/scipy/issues/2829>`_
 * Discussion of `DLL options for the Glasgow Haskell Compiler
   <https://ghc.haskell.org/trac/ghc/wiki/DynamicByDefault/Windows>`_
+* `Loading a DLL from memory rather than disk <https://github.com/fancycode/MemoryModule>`_
