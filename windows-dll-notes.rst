@@ -51,7 +51,7 @@ later.  The words in parentheses are abbreviations I'll use later in the
 document.
 
 #. Directory containing the loading EXE application (``load-exe``)
-#. System directory (e.g. ``C:\Windows\System32``) (``sys``)
+#. System directory (e.g. ``C:\Windows\System32``) (``sys32``)
 #. 16 bit system directory (``sys16``)
 #. Windows directory (e.g. ``C:\Windows``) (``win``)
 #. Current directory (``pwd``)
@@ -60,7 +60,7 @@ document.
 For reasons that will become clearer, call this the Safe Standard Search Order
 (S3O).
 
-We can use the abbreviations to describe this search order as ``load-exe, sys,
+We can use the abbreviations to describe this search order as ``load-exe, sys32,
 sys16, win, pwd, env-paths``.
 
 There are various exceptions and ways of tuning S3O, which are (quotes are from
@@ -86,7 +86,7 @@ the document above):
   disabled on previous versions of XP. If safe search mode is disabled, the
   current directory gets searched after the directory containing the loading
   application, rather than after the Windows directory. Using the abbreviations,
-  this gives the search order ``load-exe, pwd, sys, sys16, win, env-paths``.
+  this gives the search order ``load-exe, pwd, sys32, sys16, win, env-paths``.
   (See `loadlibrary explorer`_ for tests that suggest that enabling safe mode
   in the registry doesn't change the search order from the disabled state; it
   looks like the tests were done on XP SP2).
@@ -99,8 +99,8 @@ the document above):
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ms686203(v=vs.85).aspx>`_.
   This mode stays in place until specifically disabled by a call
   ``SetDllDirectory(NULL)``.  With the abbreviations this gives ``load-exe,
-  new_path, sys, sys16, win, env-paths``.  This order applies regardless of the
-  setting for "safe search".
+  new_path, sys32, sys16, win, env-paths``.  This order applies regardless of
+  the setting for "safe search".
 
 * ``LOAD_LIBRARY_SEARCH_*`` flags: You can specify an exact search order using the ``LOAD_LIBRARY_SEARCH_*``
   flags, in systems that support them. Support for this API arrived in 2011 via
@@ -141,8 +141,8 @@ the document above):
   ``LOAD_WITH_ALTERED_SEARCH_PATH`` flag, then, for executables resolved on that
   call, Windows replaces the ``load-exe`` path with the directory containing the
   DLL - here ``c:\path\to``.  Call this the ``load-dll`` path. Using
-  abbreviations this gives ``load-dll, sys, sys16, win, pwd, env-paths`` in the
-  default safe-search-enabled mode, and ``load-dll, pwd, sys, sys16, win,
+  abbreviations this gives ``load-dll, sys32, sys16, win, pwd, env-paths`` in the
+  default safe-search-enabled mode, and ``load-dll, pwd, sys32, sys16, win,
   env-paths`` when safe-search is disabled.  (This is what the documentation
   says, but the author of `loadlibrary explorer`_ claims that, in fact, if
   ``c:\path\to\my.dll`` does not exist, the call fails and the other paths do
