@@ -156,8 +156,15 @@ the document above):
   the contents of the redirection file, it can be empty.  So, if
   ``c:\path\myapp.exe`` calls ``LoadLibraryEx("c:\somewhere\mylib.dll")`` and a
   file exists named ``c:\path\myapp.exe.local`` then the system will first look
-  for ``c:\path\mylib.dll`` before looking for ``c:\somewhere\mylib.dll``.  As
-  for other S3O modifications, "Known" DLLs can't be redirected in this way.
+  for ``c:\path\mylib.dll`` before looking for ``c:\somewhere\mylib.dll``.
+
+  The relocation "file" can also be a directory. For our example, if
+  ``c:\path\myapp.exe.local`` is a directory, and you call
+  ``LoadLibraryEx("c:\somewhere\mylib.dll")`` then the system will first look
+  for ``c:\path\myapp.exe.local\mylib.dll`` before looking for
+  ``c:\somewhere\mylib.dll``.
+
+  As for other S3O modifications, "Known" DLLs can't be redirected in this way.
   Any such redirection is ignored if the application has a `side by side
   assemblies` application manifest (see below).  Also see `loadlibrary
   explorer`_ for dissent as to whether this redirection actually works, tested
@@ -318,11 +325,12 @@ Some useful links
   <http://en.wikipedia.org/wiki/Side-by-side_assembly>`_
 * `Blog on application manifests
   <http://blogs.msdn.com/b/patricka/archive/2009/12/09/answers-to-several-application-manifest-mysteries-and-questions.aspx>`_
-* A couple of useful posts on side-by-side assemblies and manifests on the
-  Visual Studio for Python forum:
+* Some useful posts on side-by-side assemblies and manifests by user FarProc on
+  the MS forums:
 
   * http://social.msdn.microsoft.com/Forums/vstudio/en-US/8aa6eb67-5429-41bf-bacb-3b6423e8edd1/vc-load-different-versions-of-the-dll-in-the-same-application?forum=vcgeneral
   * http://social.msdn.microsoft.com/Forums/vstudio/en-US/b3eaa07f-7f92-4693-8aa1-b8fee0b92d2f/cannot-load-2-dlls-with-same-name-but-different-versions?forum=vcgeneral
+  * http://social.msdn.microsoft.com/Forums/windowsdesktop/en-US/3e82b658-e070-4b88-aaf2-0649ddb222d2/how-to-write-manifest-file-to-pick-up-dlls-via-dll-redirection
 * `nmake exanples for embedding manifests
   <http://blogs.msdn.com/b/nikolad/archive/2005/06/05/425359.aspx>`_
 
