@@ -7,7 +7,8 @@ Which versions are people using?
 See `Usage share of operating systems
 <http://en.wikipedia.org/wiki/Usage_share_of_operating_systems>`_
 
-Here are some OS stats from web clients:
+Here are some OS stats from web clients.  Figures are percent of all Windows
+versions.
 
 =============== ============ ===== ====  ===== ==== ====
 Source          Date         8/8.1 7     Vista XP    <XP
