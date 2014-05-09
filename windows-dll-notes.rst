@@ -63,7 +63,7 @@ For reasons that will become clearer, call this the Safe Standard Search Order
 We can use the abbreviations to describe this search order as ``load-exe, sys,
 sys16, win, pwd, env-paths``.
 
-There are various exceptions and ways of tuning SS3O, which are (quotes are from
+There are various exceptions and ways of tuning S3O, which are (quotes are from
 the document above):
 
 * Previous loading:
@@ -75,10 +75,10 @@ the document above):
   Preference for an already-loaded DLL of the same name can only be avoided by
   using application manifests and `side-by-side assemblies`_
 
-* Known DLLs: Windows has a list of "Known DLL" names maintained in the registry. DLLs names
-  matching any of the known names are loaded from the system and not searched
-  for using S3O.  Again, this always occurs unless you override the DLL by using
-  `side-by-side assemblies`_
+* Known DLLs: Windows has a list of "Known DLL" names maintained in the
+  registry. DLL names matching any of the known names are loaded from the system
+  and not searched for using S3O.  Again, this always occurs unless you override
+  the DLL by using `side-by-side assemblies`_
 
 * "safe DLL search mode": The "safe" in "Safe Standard Search Order" refers to
   "safe DLL search mode".  This mode is enabled via a entry in the Windows
@@ -88,7 +88,8 @@ the document above):
   application, rather than after the Windows directory. Using the abbreviations,
   this gives the search order ``load-exe, pwd, sys, sys16, win, env-paths``.
   (See `loadlibrary explorer`_ for tests that suggest that enabling safe mode
-  does not in fact work, at least for XP SP2).
+  in the registry doesn't change the search order from the disabled state; it
+  looks like the tests were done on XP SP2).
 
 * ``SetDllDirectory`` function: You can add a single path to the DLL search
   order by calling the ``SetDllDirectory(new_path)`` function.  This inserts
@@ -114,22 +115,26 @@ the document above):
   * ``LOAD_LIBRARY_SEARCH_APPLICATION_DIR`` - search directory containing
     application.
   * ``LOAD_LIBRARY_SEARCH_SYSTEM32`` - search ``%windows%\system32`` directory.
-  * ``LOAD_LIBRARY_SEARCH_USER_DIRS`` - search any directories added with calls
-    to ``AddDllDirectory`` - see below.
+  * ``LOAD_LIBRARY_SEARCH_USER_DIRS`` - search any directories added either with (calls
+    to ``AddDllDirectory``; or by a call to ``SetDllDirectory``) (see below).
   * ``LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`` - combination of three flags above.
   * ``LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR`` - search for other DLLs in the same
     directory as the DLL to be loaded. This works when passing an absolute DLL
     path to ``LoadLibraryEx``.
 
   This means you can add multiple paths to the search order with
-  several calls to ``AddDllDirectory(new_path)`` etc (see `AddDllDirectory
+  several calls to ``AddDllDirectory(new_path)`` etc. (see `AddDllDirectory
   API`_). Most unfortunately, the search order is undefined within the directories
-  you added with ``AddDllDirectory`` - see `AddDllDirectory API`_.
+  you added with ``AddDllDirectory`` - see `AddDllDirectory API`_:
+
+    If AddDllDirectory is used to add more than one directory to the process DLL
+    search path, the order in which those directories are searched is
+    unspecified.
 
   If you specify any of these ``LOAD_LIBRARY_SEARCH_*`` flags in a particular
   ``LoadLibraryEx`` call, or via ``SetDefaultDllDiectories``, then Windows only
-  searches the directories you specified with the flags, and does otherwise
-  search the S3O directories.
+  searches the directories you specified with the flags, and does not use the
+  S3O search order at all.
 
 * ``LOAD_WITH_ALTERED_SEARCH_PATH``: If you call
   ``LoadLibraryEx("c:\path\to\my.dll")`` with the
@@ -140,8 +145,8 @@ the document above):
   default safe-search-enabled mode, and ``load-dll, pwd, sys, sys16, win,
   env-paths`` when safe-search is disabled.  (This is what the documentation
   says, but the author of `loadlibrary explorer`_ claims that, in fact, if
-  ``c:\path\to\my.dll`` does not exist, the call fails and and the other paths
-  do not get searched, at least on XP SP2).
+  ``c:\path\to\my.dll`` does not exist, the call fails and the other paths do
+  not get searched, at least on XP SP2).
 
 * Redirection file: You can force Windows to look first for DLLs in the
   directory containing the loading application, by making a `redirection file`_
@@ -149,10 +154,14 @@ the document above):
   redirection file called ``c:\path\myapp.exe.local`` then, any DLLs loaded by
   ``myapp.exe`` will first be looked for in ``c:\path`` regardless of any
   absolute DLL paths given to ``LoadLibrary`` or ``LoadLibraryEx``.  The search
-  order is otherwise modified as above.  "Known" DLLs can't be redirected in
-  this way.  Any such redirection is ignored if the application has a side by
-  side assembly manifest (see below). Also see `loadlibrary explorer`_ for
-  dissent as to whether this redirection actually works, at least for XP SP2.
+  order is otherwise the same.  So, if ``c:\path\myapp.exe`` calls
+  ``LoadLibraryEx("c:\somewhere\mylib.dll")`` and there is a redirection file,
+  then the system will first look for ``c:\path\mylib.dll`` before looking for
+  ``c:\somewhere\mylib.dll``.  As for other S3O modifications, "Known" DLLs
+  can't be redirected in this way.  Any such redirection is ignored if the
+  application has a `side by side assemblies` application manifest (see below).
+  Also see `loadlibrary explorer`_ for dissent as to whether this redirection
+  actually works, probably tested on XP SP2.
 
 .. _LoadLibraryEx API: http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179(v=vs.85).aspx
 .. _AddDllDirectory API: http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513(v=vs.85).aspx
@@ -217,10 +226,10 @@ You make a SxS by creating an `assembly manifest`_.
 
 The *assembly manifest* is some XML that describes the assembly.  The assembly
 is a collection of resources - typically one or more DLL files.  The XML can be
-wrtten to a file with a suitable filename (see below).  If the assembly consists
-of a single DLL, the assembly manifest can be instead be embedded in the DLL
-file as a resource - see `embedding a manifest`_.  An embedded assembly manifest
-is always resource ID 1 in a DLL.
+written to a file with a suitable filename (see below).  If the assembly
+consists of a single DLL, the assembly manifest can be instead be embedded in
+the DLL file as a resource - see `embedding a manifest`_.  An embedded assembly
+manifest is always resource ID 1 in a DLL.
 
 In our example, the assembly manifest XML can be written as a file
 ``mylib_assembly.manifest``.  The file name matches the name of the assembly
@@ -349,7 +358,7 @@ gets loaded, as does my copy of ``runtime.dll``.  When I then do ``>>> import
 yourpackage.yourextension``, Windows sees that we already have a copy of
 ``runtime.dll``, so doesn't load your copy of ``runtime.dll``.  If these two
 DLLs are not the same, this can cause nasty crashes, and crashes that depend on
-the order in which the two pyd extensions get loaded.
+the order in which the two ``.pyd`` extensions get loaded.
 
 We also need to make sure that the DLLs we need can be found when the Python
 extension gets loaded.
