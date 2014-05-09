@@ -149,17 +149,19 @@ the document above):
   not get searched, at least on XP SP2).
 
 * Redirection file: You can force Windows to look first for DLLs in the
-  directory containing the loading application, by making a `redirection file`_
-  Thus, if you have application ``c:\path\myapp.exe`` the redirection file would
-  be called ``c:\path\myapp.exe.local``.  Windows ignores the contents of the
-  redirection file, it can be empty.  So, if ``c:\path\myapp.exe`` calls
-  ``LoadLibraryEx("c:\somewhere\mylib.dll")`` and a file exists named
-  ``c:\path\myapp.exe.local`` then the system will first look for
-  ``c:\path\mylib.dll`` before looking for ``c:\somewhere\mylib.dll``.  As for
-  other S3O modifications, "Known" DLLs can't be redirected in this way.  Any
-  such redirection is ignored if the application has a `side by side assemblies`
-  application manifest (see below).  Also see `loadlibrary explorer`_ for
-  dissent as to whether this redirection actually works, tested on XP SP2.
+  directory containing the loading application, by making a `redirection file`_.
+  The redirection file is named for the application EXE, but with the extra
+  suffix of ``.local``.  If you have an application ``c:\path\myapp.exe`` the
+  redirection file would be called ``c:\path\myapp.exe.local``.  Windows ignores
+  the contents of the redirection file, it can be empty.  So, if
+  ``c:\path\myapp.exe`` calls ``LoadLibraryEx("c:\somewhere\mylib.dll")`` and a
+  file exists named ``c:\path\myapp.exe.local`` then the system will first look
+  for ``c:\path\mylib.dll`` before looking for ``c:\somewhere\mylib.dll``.  As
+  for other S3O modifications, "Known" DLLs can't be redirected in this way.
+  Any such redirection is ignored if the application has a `side by side
+  assemblies` application manifest (see below).  Also see `loadlibrary
+  explorer`_ for dissent as to whether this redirection actually works, tested
+  on XP SP2.
 
 .. _LoadLibraryEx API: http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179(v=vs.85).aspx
 .. _AddDllDirectory API: http://msdn.microsoft.com/en-us/library/windows/desktop/hh310513(v=vs.85).aspx
