@@ -35,6 +35,35 @@ April 2014:
 Gamers tend to have high performance machines, this might also be true for
 scientists doing numerical computing.
 
+**********
+SSE / SSE2
+**********
+
+What proportion of users have SSE2?
+
+One estimate is from `an analysis of Firefox crash reports
+<https://groups.google.com/d/msg/mozilla.dev.platform/GWb7C76nRqk/w_T3nzDlVVkJ>`_
+in early 2012. This showed 4.5% of crash reports coming from CPUs without SSE2.
+The analysis was likely only for crash reports on Windows machines.
+
+Here's the same analysis at 3-monthly intervals since then::
+
+    20120102-pub-crashdata.csv.gz: 4.53
+    20120401-pub-crashdata.csv.gz: 4.24
+    20120701-pub-crashdata.csv.gz: 2.77
+    20121001-pub-crashdata.csv.gz: 2.83
+    20130101-pub-crashdata.csv.gz: 2.66
+    20130401-pub-crashdata.csv.gz: 2.59
+    20130701-pub-crashdata.csv.gz: 2.20
+    20131001-pub-crashdata.csv.gz: 1.92
+    20140101-pub-crashdata.csv.gz: 1.86
+    20140401-pub-crashdata.csv.gz: 1.12
+
+See `analyze_crashes.py
+<https://gist.github.com/matthew-brett/9cb5274f7451a3eb8fc0>`_.
+
+So we appear to be at about one percent non-SSE2 machines for Firefox crashes.
+
 .. _Netmarketshare: http://www.netmarketshare.com
 .. _w3 schools: http://www.w3schools.com/browsers/browsers_os.asp
 .. _Statcounter: http://gs.statcounter.com
