@@ -20,6 +20,17 @@ Netmarketshare_   April 2014 13.3  53.7  3.1   28.6 1.2
 Wikimedia_        April 2014 15.2  64.0  4.4   16.2 0.2
 =============== ============ ===== ====  ===== ==== ====
 
+Here are the percentages of Windows versions `analyzed
+<https://gist.github.com/matthew-brett/c58e752bee7deea6ce56>`_ from the Firefox
+automated crash reports of `8 May 2014
+<https://crash-analysis.mozilla.com/crash_analysis/20140508/20140508-pub-crashdata.csv.gz>`_
+
+=============== ============ ===== ====  ===== ==== ====
+Source          Date         8/8.1 7     Vista XP    <XP
+=============== ============ ===== ====  ===== ==== ====
+Firefox crashes   8 May 2014 10.1  61.5  4.8   23.5  0.0
+=============== ============ ===== ====  ===== ==== ====
+
 The game site Steam has a `hardware survey
 <http://store.steampowered.com/hwsurvey?platform=pc>`_ with these numbers for
 April 2014:
@@ -35,6 +46,11 @@ April 2014:
 
 Gamers tend to have high performance machines, this might also be true for
 scientists doing numerical computing.
+
+Of 64 bit versions of Windows, 96.6% have Windows 7 or greater::
+
+    >>> b64 = [23.9, 52.5, 2.4, 0.3]
+    >>> print(sum(b64[:2]) / sum(b64) * 100)
 
 **********
 SSE / SSE2
