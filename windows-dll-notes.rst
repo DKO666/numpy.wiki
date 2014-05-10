@@ -120,7 +120,8 @@ the document above):
   * ``LOAD_LIBRARY_SEARCH_DEFAULT_DIRS`` - combination of three flags above.
   * ``LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR`` - search for other DLLs in the same
     directory as the DLL to be loaded. This works when passing an absolute DLL
-    path to ``LoadLibraryEx``.
+    path to ``LoadLibraryEx``. It only applies to the immediate dependencies of
+    the DLL being loaded with ``LoadLibraryEx``.
 
   This means you can add multiple paths to the search order with
   several calls to ``AddDllDirectory(new_path)`` etc. (see `AddDllDirectory
@@ -147,6 +148,12 @@ the document above):
   says, but the author of `loadlibrary explorer`_ claims that, in fact, if
   ``c:\path\to\my.dll`` does not exist, the call fails and the other paths do
   not get searched, at least on XP SP2).
+
+  Experiments suggest that, if you first set DLL search order with
+  ``LOAD_LIBRARY_SEARCH_*`` flags to ``SetDefaultDllDiectories``, then call
+  ``LoadLibraryEx`` with ``LOAD_WITH_ALTERED_SEARCH_PATH``, then the
+  ``load-dll`` path will be prefixed to the search order given by your
+  ``LOAD_LIBRARY_SEARCH_*`` flags.
 
 * Redirection file: You can force Windows to look first for DLLs in the
   directory containing the loading application, by making a `redirection file`_.
