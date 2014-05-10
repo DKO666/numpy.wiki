@@ -276,10 +276,13 @@ manifests <http://blogs.msdn.com/b/jonwis/archive/2006/01/17/514192.aspx>`_).
 
 When Windows loads the executable file, it looks for an application manifest.
 If it finds one, it creates a new `activation context`_.  It then looks for and
-loads DLLs within this new context, so that the loading is independent of the
-calling context.  This is what allows us (in our example) to make sure that our
-own ``myruntime.dll`` gets loaded instead of using - say - a DLL with the same
-name that has already been loaded.
+loads DLLs within this new context.  If a DLL gets loaded in the new context, it
+overrides any DLL of the same name that was loaded previously (`SxS activation
+context
+<http://blogs.msdn.com/b/junfeng/archive/2006/03/19/sxs-activation-context-activate-and-deactivate.aspx>`_).
+This is what allows us (in our example) to make sure that our own
+``myruntime.dll`` gets loaded instead of using - say - a DLL with the same name
+that has already been loaded.
 
 The application manifest specifies names of assemblies that the executable
 depends on.  With these names, Windows searches for the actual assemblies, using
