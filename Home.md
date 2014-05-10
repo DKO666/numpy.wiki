@@ -12,5 +12,5 @@ Old content is available [here](http://projects.scipy.org/numpy).  Current infor
 * [[Mingw w64 FAQ]]
 * [[Mingw static toolchain]]
 * [[Windows DLL notes]]
-* [[Windows versions|Window versions]]
+* [[Windows versions]]
 * See also [[BLAS desiderata]]
