@@ -21,4 +21,5 @@ This is my (Chuck's) first cut at listing topics for discussion.
     4. Can Dynd be made backward compatible?
     5. Versioning?
     6. dtypes?
-    7. buffer protocol?
+    7. Buffer protocol?
+    8. Scalars?
