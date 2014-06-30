@@ -10,8 +10,13 @@ This is my (Chuck's) first cut at listing topics for discussion.
 * Status of Numpy and near future development
     1. Generalized ufuncs, not all ufuncs that can be generalized have been.
     2. Implementation of the `@` operator.
-    3. Datetime, Pandas vs Dynd vs Numpy, can we all agree on one implementation.
+    3. Datetime, Pandas vs Dynd vs Numpy, can we all agree on one implementation:
+        - http://mail.scipy.org/pipermail/numpy-discussion/2013-April/066038.html
+        - http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069554.html
     4. Problems: new types, missing values, inheritance from ndarray.
+    5. Text array issues: (bytes, vs string vs unicode, py2 vs py3):
+       - http://mail.scipy.org/pipermail/numpy-discussion/2014-January/068622.html
+       - http://mail.scipy.org/pipermail/numpy-discussion/2014-January/068702.html
 * Status of Dynd and how it differs from Numpy
     1. Mark Wiebe ?
 * Avoiding the python2 -> python3 debacle
