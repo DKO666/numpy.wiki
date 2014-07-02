@@ -75,6 +75,7 @@ Here's the same analysis at 3-monthly intervals since then::
     20131001-pub-crashdata.csv.gz: 1.92
     20140101-pub-crashdata.csv.gz: 1.86
     20140401-pub-crashdata.csv.gz: 1.12
+    20140701-pub-crashdata.csv.gz: 0.95
 
 See `analyze_crashes.py
 <https://gist.github.com/matthew-brett/9cb5274f7451a3eb8fc0>`_.
