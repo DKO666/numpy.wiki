@@ -20,6 +20,8 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 
 When do we start teaching Python3? Do we do one or the other, or mingle them? If we are sticking with py2, how do we prepare folks for the eventual transition to Py3?
 
+This might also be discussed in the [Python 3 BoF](https://github.com/ipython/ipython/wiki/Sprints:-SciPy2014-Py3-BoF).
+
 ### Presentation Tools:
 
 The iPython Notebook is great, but is it the only tool that we should use? I find more traditions slide-based presentations can be useful -- particularly Sphinx+Hieroglyph: slides and nice HTML pages from the same source. What other tools are out there?
