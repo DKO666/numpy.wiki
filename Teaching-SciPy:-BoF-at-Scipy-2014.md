@@ -22,10 +22,13 @@ When do we start teaching Python3? Do we do one or the other, or mingle them? If
 
 This might also be discussed in the [Python 3 BoF](https://github.com/ipython/ipython/wiki/Sprints:-SciPy2014-Py3-BoF).
 
+Consider that Python 3.4 now includes both Pip and venv, making it packaging self-sufficient for the first time. Conversely consider that many domain specific tool stacks are Python 2 only and likely to remain that way to a long time. Consider the possibility of teaching both.
+
 ### Presentation Tools:
 
 The iPython Notebook is great, but is it the only tool that we should use? I find more traditions slide-based presentations can be useful -- particularly Sphinx+Hieroglyph: slides and nice HTML pages from the same source. What other tools are out there?
 
+* Consider new IPython widget framework being introduced at this conference.
 * [Trinket.io](http://trinket.io/)
 * [Interactive Python](http://interactivepython.org/)
 * [Wakari.io](https://www.wakari.io/)
