@@ -26,6 +26,20 @@ This might also be discussed in the [Python 3 BoF](https://github.com/ipython/ip
 
 The iPython Notebook is great, but is it the only tool that we should use? I find more traditions slide-based presentations can be useful -- particularly Sphinx+Hieroglyph: slides and nice HTML pages from the same source. What other tools are out there?
 
+* [Trinket.io](http://trinket.io/)
+* [Interactive Python](http://interactivepython.org/)
+* [Wakari.io](https://www.wakari.io/)
+* [Python Anywhere](https://www.pythonanywhere.com/)
+* [Skulpt](http://www.skulpt.org/)
+* [S5](http://meyerweb.com/eric/tools/s5/)
+* [Impress](http://bartaz.github.io/impress.js/)
+* [Reveal](http://lab.hakim.se/reveal-js/)
+* [Deck](http://imakewebthings.com/deck.js/)
+* Good old PDF along with:
+  * [Slideshare](http://www.slideshare.net/)
+  * [Speakerdeck](https://speakerdeck.com/)
+* Videocasting plus YouTube
+
 ### Standards for importing and using the core libs:
 
 * Almost everyone does `import numpy as np` (though I have still seen `import *` out there...
