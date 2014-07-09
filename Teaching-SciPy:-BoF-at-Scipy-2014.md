@@ -103,6 +103,12 @@ Do we introduce those concepts early in the game? Consider them advanced?
 * Road Map?
 
 
+## Links:
+
+Links to existing resources.
+
+http://kitchingroup.cheme.cmu.edu/pycse
+
 
 
 
