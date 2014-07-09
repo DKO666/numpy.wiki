@@ -153,3 +153,4 @@ Do we introduce those concepts early in the game? Consider them advanced?
 * Set up GitHub org that can be used for staging for/issuing pull requests to Data Carpentry
 * Use Github as you email list.
 * Investigate training.enthought.com licensing and publication system.
+* Remember the flipped classroom.
