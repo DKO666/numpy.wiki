@@ -26,6 +26,7 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 * http://kitchingroup.cheme.cmu.edu/pycse
 * training.enthought.com
 * http://datacarpentry.org (Geared towards novices, currently in R, domain tailored, hub concept)
+* http://cloud.sagemath.org
 
 ### Py3?
 
