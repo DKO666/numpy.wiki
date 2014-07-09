@@ -29,6 +29,7 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 * http://cloud.sagemath.org
 * http://nbviewer.ipython.org/github/jrjohansson/scientific-python-lectures/tree/master/
 * http://nbviewer.ipython.org/gist/rpmuller/5920182
+* MOOCs
 
 ### Py3?
 
