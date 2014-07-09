@@ -23,6 +23,9 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 ### Pre-existing Tutorial material
 
 * Software Capentry
+* http://kitchingroup.cheme.cmu.edu/pycse
+* training.enthought.com
+* http://datacarpentry.org
 
 ### Py3?
 
@@ -103,13 +106,5 @@ Do we introduce those concepts early in the game? Consider them advanced?
 * Road Map?
 
 
-## Links:
-
-Links to existing resources.
-
-http://kitchingroup.cheme.cmu.edu/pycse
-
-
-
-
+## Notes from BOF:
 
