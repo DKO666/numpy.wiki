@@ -20,6 +20,10 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 
 ## Possible Topics (in no particular order):
 
+### Pre-existing Tutorial material
+
+* Software Capentry
+
 ### Py3?
 
 When do we start teaching Python3? Do we do one or the other, or mingle them? If we are sticking with py2, how do we prepare folks for the eventual transition to Py3?
@@ -54,7 +58,7 @@ The iPython Notebook is great, but is it the only tool that we should use? I fin
 * The biggest one is MPL: `pylab` interface? `OO` interface? How do you create axes and figures?
 * `import scipy as sp`?
 
-# Installation Environments
+### Installation Environments
 
 (You will need to be cognizant of the OS requirements of your audience.)
 
@@ -82,15 +86,21 @@ iPython and the iPython notebook are great for interactive use and data explorat
   - Revision control (git)
 This is kind of a "software carpentry" vs. "Scipy Stack" question.
 
-## Python vs. Scipy:
+### Python vs. Scipy:
 
 Do we expect students to know basic python first? How much do we teach about python before introducing numpy?
 
-## Internals of numpy arrays:
+### Internals of numpy arrays:
 
 The `ndarray` object is really two things: a nifty n-dimensional array object for Python, and a python wrapper around an array of "strided" data. A great deal of the power of numpy  comes from the second definition: it allows easy interfacing with C and Fortran libraries and code. In addition, a basic understanding of the internal structure is important to optimal use of numpy, even from pure python (when is your array contiguous, when is it C vs. Fortran order, what impacts do those have on performance).
 
 Do we introduce those concepts early in the game? Consider them advanced?
+
+## Approach
+
+* Github Repo? Organization?
+* Github is my email list or Google Groups or...
+* Road Map?
 
 
 
