@@ -154,3 +154,4 @@ Do we introduce those concepts early in the game? Consider them advanced?
 * Use Github as you email list.
 * Investigate training.enthought.com licensing and publication system.
 * Remember the flipped classroom.
+* Training build must pass tests!
