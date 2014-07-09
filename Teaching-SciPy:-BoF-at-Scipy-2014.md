@@ -129,6 +129,20 @@ Do we introduce those concepts early in the game? Consider them advanced?
 
 * Assume no Python knowledge even with programming experience due to SciPy complexity.
 
+* What parts of SciPy should be taught? 
 
+* Having a real problem to solve is an approach to involve the student in their domain.
 
- 
+* Curate materials to flow from either direction: tool to domain problem or domain problem to tool.
+
+* Data Carpentry is different from Software Carpentry by being domain specific.
+
+* Indexing domain specific examples is difficult.
+
+* "Just in time" soluctions to problems are in demand. Shorter, more accessible, make for better lessons.
+
+* Does loading real world data complicate examples? Does Pandas help.
+
+* Problems are different in academia and industry. Academia is more concept oriented. In industry, audiences require marketing (shiny objects, flashy delivery).
+
+* Similarities to teaching statistics. That domain has compiled data sets that pose interesting problems for pedagogical purposes, data with narratives, data paired with numerical techniques.
