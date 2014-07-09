@@ -147,6 +147,8 @@ Do we introduce those concepts early in the game? Consider them advanced?
 
 * Similarities to teaching statistics. That domain has compiled data sets that pose interesting problems for pedagogical purposes, data with narratives, data paired with numerical techniques.
 
+* The flipped classroom (even using, say, Code Academy) could be used to teach the Python needed for SciPy. Learn Python on your own before coming to the domain specific SciPy class.
+
 ## Conclusions
 
 * Signup on Etherpad for BOF: https://scipy2014.etherpad.mozilla.org/36
