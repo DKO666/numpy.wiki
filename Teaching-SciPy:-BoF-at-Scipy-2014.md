@@ -26,7 +26,6 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 * http://kitchingroup.cheme.cmu.edu/pycse
 * http://training.enthought.com
 * http://datacarpentry.org (Geared towards novices, currently in R, domain tailored, hub concept)
-* http://cloud.sagemath.org
 * http://nbviewer.ipython.org/github/jrjohansson/scientific-python-lectures/tree/master/
 * http://nbviewer.ipython.org/gist/rpmuller/5920182
 * MOOCs
@@ -82,6 +81,8 @@ The iPython Notebook is great, but is it the only tool that we should use? I fin
 * Docker
 * VMWare
 * Xen
+* http://cloud.sagemath.org
+
 
 ### Development tools:
 
