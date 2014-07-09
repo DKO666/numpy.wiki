@@ -146,3 +146,9 @@ Do we introduce those concepts early in the game? Consider them advanced?
 * Problems are different in academia and industry. Academia is more concept oriented. In industry, audiences require marketing (shiny objects, flashy delivery).
 
 * Similarities to teaching statistics. That domain has compiled data sets that pose interesting problems for pedagogical purposes, data with narratives, data paired with numerical techniques.
+
+## Conclusions
+
+* Signup on Etherpad for BOF: https://scipy2014.etherpad.mozilla.org/36
+* Set up GitHub org that can be used for staging for/issuing pull requests to Data Carpentry
+* Use Github as you email list.
