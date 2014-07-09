@@ -41,13 +41,31 @@ The iPython Notebook is great, but is it the only tool that we should use? I fin
 * Good old PDF along with:
   * [Slideshare](http://www.slideshare.net/)
   * [Speakerdeck](https://speakerdeck.com/)
-* Videocasting plus YouTube
+* Videocasting (plus YouTube?)
 
 ### Standards for importing and using the core libs:
 
 * Almost everyone does `import numpy as np` (though I have still seen `import *` out there...
 * The biggest one is MPL: `pylab` interface? `OO` interface? How do you create axes and figures?
 * `import scipy as sp`?
+
+# Installation Environments
+
+(You will need to be cognizant of the OS requirements of your audience.)
+
+* Anaconda
+* Canopy
+* Python(x,y)
+* WinPython
+* Bootable USB keys (Both OS and Python only for your OS)
+* Python.org + pip + wheels
+* Python Anywhere
+* Wakari
+* Virtual Box
+* Vagrant
+* Docker
+* VMWare
+* Xen
 
 ### Development tools:
 
