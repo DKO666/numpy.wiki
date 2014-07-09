@@ -22,10 +22,10 @@ Hopefully this will lead to greater standardization of how we presetn and teach 
 
 ### Pre-existing Tutorial material
 
-* Software Capentry
+* Software Carpentry
 * http://kitchingroup.cheme.cmu.edu/pycse
 * training.enthought.com
-* http://datacarpentry.org
+* http://datacarpentry.org (Geared towards novices, currently in R, domain tailored, hub concept)
 
 ### Py3?
 
@@ -105,6 +105,30 @@ Do we introduce those concepts early in the game? Consider them advanced?
 * Github is my email list or Google Groups or...
 * Road Map?
 
-
 ## Notes from BOF:
 
+* Some people don't learn from guided instruction, but from deconstructing code snippets in a self-learning mode.
+
+* Often the impetus to teach comes from an invitation to teach.
+
+* Hook students with cool results and then show how they were derived (synthesis of the above two points).
+
+* The hook is useful for classes where the students are a captive audience required to learn something in which they may not have an initial interest.
+
+* Python is attracting "free agents" by virtue of high quality explanations of how to do things on the web.
+
+* There's an importance in explainging the significance of open source and the differences from proprietary software, particularly in the modes of support and documentation. This may help reluctant learners avoid rabbit holes.
+
+* Some people give up when encountering the first little difficulty.
+
+* Matlab help environment encourages Matlab users not to give up. R Studio has driven an uptake of R.
+
+* There are many audiences of both skill and motivation.
+
+* iPython Notebook will be more impressive to Fortran and Excel users than Matlab users.
+
+* Assume no Python knowledge even with programming experience due to SciPy complexity.
+
+
+
+ 
