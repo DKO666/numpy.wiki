@@ -8,6 +8,10 @@ https://conference.scipy.org/scipy2014/schedule/presentation/1762/
 
 Please post your ideas for topics, etc. here.
 
+## Goal
+
+Establish a community to create and maintain reusable content for teaching the Scientific Python stack to various audiences.
+
 ## Introduction:
 
 Many of us in the SciPy community teach scientific computing with Python. This BoF will be an opportunity for those of us involved in teaching SciPy to discuss best practices, common idioms, teaching techniques, and presentation tools.
@@ -34,6 +38,7 @@ The iPython Notebook is great, but is it the only tool that we should use? I fin
 * [Wakari.io](https://www.wakari.io/)
 * [Python Anywhere](https://www.pythonanywhere.com/)
 * [Skulpt](http://www.skulpt.org/)
+* [graphterm](http://code.mindmeldr.com/graphterm/)
 * [S5](http://meyerweb.com/eric/tools/s5/)
 * [Impress](http://bartaz.github.io/impress.js/)
 * [Reveal](http://lab.hakim.se/reveal-js/)
