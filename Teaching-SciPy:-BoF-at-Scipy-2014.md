@@ -149,6 +149,10 @@ Do we introduce those concepts early in the game? Consider them advanced?
 
 * The flipped classroom (even using, say, Code Academy) could be used to teach the Python needed for SciPy. Learn Python on your own before coming to the domain specific SciPy class.
 
+* Being able to walk away and come back to material helps.
+
+* Having material in multiple formats/delivery mechanisms is helpful.
+
 ## Conclusions
 
 * Signup on Etherpad for BOF: https://scipy2014.etherpad.mozilla.org/36
