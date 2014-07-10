@@ -148,7 +148,7 @@ Do we introduce those concepts early in the game? Consider them advanced?
 
 * Does loading real world data complicate examples? Does Pandas help.
 
-* Problems are different in academia and industry. Academia is more concept oriented. In industry, audiences require marketing (shiny objects, flashy delivery).
+* Problems are different in academia and industry. Academia is more concept oriented. In industry, audiences require marketing (shiny objects, flashy delivery). http://blog.trinket.io/visual-examples/
 
 * Similarities to teaching statistics. That domain has compiled data sets that pose interesting problems for pedagogical purposes, data with narratives, data paired with numerical techniques.
 
