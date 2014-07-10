@@ -82,7 +82,7 @@ The iPython Notebook is great, but is it the only tool that we should use? I fin
 * VMWare
 * Xen
 * http://cloud.sagemath.org
-
+* http://chocolatey.org
 
 ### Development tools:
 
