@@ -15,6 +15,10 @@ This is my (Chuck's) first cut at listing topics for discussion.
     3. Datetime, Pandas vs Dynd vs Numpy, can we all agree on one implementation:
         - http://mail.scipy.org/pipermail/numpy-discussion/2013-April/066038.html
         - http://mail.scipy.org/pipermail/numpy-discussion/2014-March/069554.html
+
+        A C++ standard proposal for datetime format:
+        http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3344.pdf
+
     4. Problems: new types, missing values, inheritance from ndarray.
     5. Text array issues: (bytes, vs string vs unicode, py2 vs py3):
        - http://mail.scipy.org/pipermail/numpy-discussion/2014-January/068622.html
