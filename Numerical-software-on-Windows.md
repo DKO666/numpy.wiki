@@ -138,7 +138,7 @@ language wrappers:
   in [some
   tests](http://eigen.tuxfamily.org/index.php?title=Benchmark-March2009), and
   moderately worse [in
-  others](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf).
+  others](http://www.wittwer.nl/wp-content/uploads/2009/08/blas_lapack.pdf). It does not contain cblas interface.
   Binaries linked against ACML have to conform to the [ACML
   license](http://amd-dev.wpengine.netdna-cdn.com/wordpress/media/2013/12/ACML_June_24_2010_v2.pdf),
   which, as for the MKL, requires software linked to the ACML to subject users
