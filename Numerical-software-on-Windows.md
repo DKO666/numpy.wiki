@@ -41,6 +41,8 @@ See [MSVC and
 Python](http://matthew-brett.github.io/pydagogue/python_msvc.html) for a list
 of MS Visual C versions and download links.
 
+[Free x86 and AMD64 (x86-64) VC90 c-compilers for Python-2.7 are now available from Microsoft.](http://www.microsoft.com/en-us/download/details.aspx?id=44266)
+
 #### Cygwin
 
 [Cygwin](http://www.cygwin.com) is a Unix-like environment on Windows.  It
