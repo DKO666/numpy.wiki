@@ -9,6 +9,7 @@ Old content is available [here](http://projects.scipy.org/numpy).  Current infor
 # Windows build issues
 
 * [[Numerical software on Windows]]
+* [[Building with MSVC]]
 * [[Mingw w64 FAQ]]
 * [[Mingw static toolchain]]
 * [[Windows DLL notes]]
