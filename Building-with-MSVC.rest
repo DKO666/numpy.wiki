@@ -1,0 +1,68 @@
+These are instructions on building 32- and 64- bit Windows extensions and
+wheels on Windows, using the Microsoft Visual Studio compilers.
+
+The compiler collection is called Microsoft Visual Studio (MSVS). The C and
+C++ compilers are a subset of Microsoft Visual Studio, and we'll call that
+subset Microsoft Visual C / C++ (MSVC).
+
+All the install packages on this page are free to download and use, although
+there are also non-free MSVS packages.
+
+See also: https://github.com/cython/cython/wiki/64BitCythonExtensionsOnWindows
+
+**********
+Python 2.7
+**********
+
+Python 2.7 needs Microsoft Visual Studio 2008 giving MSVC++ version 9.0 (see
+`Python and MSVC`_).
+
+Fortunately Microsoft provides a specific download of MSVS 2008 for building
+Python extensions at http://aka.ms/vcpython27.  See `Steve Dower's distutils
+post
+<https://mail.python.org/pipermail/distutils-sig/2014-September/024885.html>`_
+for details.
+
+You should be able to download and install from this installer to enable
+building 32- and 64- bit Python extensions and wheels on Python 2.7, including
+numpy.
+
+This package doesn't include a Fortran compiler, because there is no MSVS
+Fortran compiler, so you cannot use this package for compiling Scipy.
+
+***********************
+Python 3.3 / Python 3.4
+***********************
+
+Python 3.3 and 3.4 need MSVS 2010 (MSVC++ version 11.0).
+
+Unfortunately there is no equivalent to the Python 2.7 installer for MSVS
+2008, so the installation is rather more complicated, if you want to be able
+to do 32- and 64- bit installs.
+
+The procudure is:
+
+* Install MSVC++ 2010, last found here: http://www.visualstudio.com/en-us/downloads/download-visual-studio-vs#DownloadFamilies_4
+* For 64-bit support you will need the WinSDK 7.1 package.
+
+**********
+Python 3.5
+**********
+
+This is the next version of Python to be released, at the time of writing.
+This will be compiled with MSVS 2015.
+
+***********************
+Mixing versions of MSVS
+***********************
+
+The standard instructions are to compile extensions with the same version of
+MSVS used to compile Python itself - MSVS 2008 for Python 2.7, MSVS 2010 for
+Python 3.3 and 3.4.  If you try to compile extensions with different MSVS
+versions you may well run into clashes between the run-time libraries used by
+the different MSVS versions.
+
+.. _Python and MSVC:
+    http://matthew-brett.github.io/pydagogue/python_msvc.html
+
+.. vim: ft=rst
