@@ -1,3 +1,5 @@
+Logistics: the main meeting will be *July 7* (the second day of tutorials, the day before the conference proper starts) at the ATT Center (same place as the conference), where we have a room reserved for 15-20 people with a whiteboard and TV with audiovisual hookups. (Many thanks to Jill Cowan and the SciPy organizers for arranging this!)
+
 Notes towards agenda (please add to this!):
 
 * Project / organizational stuff:
