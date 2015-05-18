@@ -24,4 +24,4 @@ Notes towards agenda (please add to this!):
   * Making `np.random` implementation evolveable
   * Possibilities for making vectorized indexing less confusing (e.g. the idea of an `.oindex` attribute)
   * Future of the Matrix class. Have an official position on the future of the Matrix class.
-  * Ditto for masked Arrays. (Chuck says: _Masked arrays are an important part of the scipy stack and we should modernize them and make them more maintainable. I like the idea that masked arrays should be a container class, which probably means that either the current inheritance from `ndarray` needs to be hidden, or possibly a new implementation needs to be done. This also ties into the `__numpy_ufunc__` discussion._)
+  * Ditto for masked Arrays. (Chuck says: _Masked arrays are an important part of the scipy stack and we should modernize them and make them more maintainable. I like the idea that masked arrays should be a container class, which probably means that either the current inheritance from ndarray needs to be hidden, or possibly a new implementation needs to be done. This also ties into the numpy_ufunc discussion._)
