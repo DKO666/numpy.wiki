@@ -6,12 +6,12 @@ Originally by Carl Kleffner.
 What is mingw-w64
 -----------------
 
-mingw-w64 is a fork of the mingw32 project - see: http://sourceforge.net/apps/trac/mingw-w64/wiki/History
+Mingw-w64 is an alternative to the mingw.org project - see: http://sourceforge.net/apps/trac/mingw-w64/wiki/History
 
-Why choose mingw-w64 over mingw
--------------------------------
+Why choose mingw-w64 over mingw.org
+-----------------------------------
 
-- 32 AND 64bit support
+- 32- AND 64-bit support
 - large file support
 - winpthread pthreads implementation, MIT licenced.
 - cross compiler toolchains available for Linux
@@ -25,7 +25,7 @@ Source releases of the mingw-64 repository
 Official mingw-w64 GCC toolchains
 ---------------------------------
 
-'recommended' builds are available from the mingw-builds project at
+Official builds are available from the mingw-builds project at
 http://mingw-w64.sourceforge.net/download.php#mingw-builds for example:
 
 - http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.8.2/threads-posix/seh/
@@ -48,10 +48,10 @@ under Windows with the help of msys2 POSIX environment -
 https://github.com/niXman/mingw-builds/tree/develop recent 'mingw-builds' GCC
 toolchains can be downloaded from the mingw-w64 sf.net (4)
 
-what is msys2
+what is MSYS2
 -------------
 
-msys2 is the successor of msys. Msys2 is necessary as environment for the mingw build process on Windows.
+MSYS2 is the successor of MSYS. MSYS2 is necessary as environment for the GCC build process on Windows.
 - http://sourceforge.net/p/msys2/wiki/MSYS2%20installation/
 
 Where to get precompiled mingw-w64 compiled libraries
