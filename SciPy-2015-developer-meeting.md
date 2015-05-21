@@ -10,6 +10,8 @@ Notes towards agenda (please add to this!):
     * "If we had money, what would we spend it on?"
     * Jaime suggests GSoC as a potential source
 
+* The BLAS problem: which BLAS should we be shipping on OS X and Windows? Do we dare use OpenBLAS yet?
+
 * Managing change:
   * Clarifying our policy on API compatibility -- official guidelines on what/how to deprecate, especially with regard to the C-API. How do we balance the trade-off between progress and compatibility.
   * ABI compatibility plans (cf. #5888)
