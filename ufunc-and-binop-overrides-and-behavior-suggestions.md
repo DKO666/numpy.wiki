@@ -6,7 +6,7 @@ The discussion is ongoing in gh-5844. As sometimes code speaks more than words, 
 
 Let us assign a name and a revision number for each suggestion. Increment revision number on each edit.
 
-# ufunc.1
+# ufunc.2
 
 ```
 class MyNdarray(object):
