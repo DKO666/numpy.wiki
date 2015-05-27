@@ -9,17 +9,7 @@ Let us assign a name and a revision number for each suggestion. Increment revisi
 # ufunc.1
 
 ```
-class MyNdarray(np.ArrayLike):
-    # ArrayLike is an abstract base class that just contains a bunch of
-    # definitions like:
-    #
-    # def __add__(self, other):
-    #     return np.add(self, other)
-    # def __radd__(self, other):
-    #     return np.add(other, self)
-    # def __iadd__(self, other):
-    #     return np.add(self, other, out=self)
-
+class MyNdarray(object):
     _known_classes = (np.ndarray,)
 
     def _can_handle(self, other):
@@ -28,6 +18,15 @@ class MyNdarray(np.ArrayLike):
         if hasattr(other, "__numpy_ufunc__"):
             return False
         return True
+
+    def __add__(self, other):
+        return np.add(self, other)
+    def __radd__(self, other):
+        return np.add(other, self)
+    def __iadd__(self, other):
+        return np.add(self, other, out=self)
+
+    # ... repeat for other binops ...
 
     def __numpy_ufunc__(self, ufunc, method, args, kwargs):
         if method == "__call__":
