@@ -37,8 +37,6 @@ class MyNdarray(np.ArrayLike):
         else:
             raise NotImplementedError("it's just an example ok")
 
-    # Similar to the version in the function above, but both argument checking
-    # and conversion are folded into a single function.
     def _numpy_ufunc_call(self, ufunc, *args, out=None, **kwargs):
         new_args = []
         for arg in args:
@@ -101,6 +99,8 @@ class MyNdarray(object):
 
     # ... repeat for every binop ...
 
+    # Implementation of __numpy_ufunc__ is the same as in ufunc.1 above
+
     def __numpy_ufunc__(self, ufunc, method, args, kwargs):
         if method == "__call__":
             return self._numpy_ufunc_call(ufunc, *args, **kwargs)
@@ -109,8 +109,6 @@ class MyNdarray(object):
         else:
             raise NotImplementedError("it's just an example ok")
 
-    # Similar to the version in the function above, but both argument checking
-    # and conversion are folded into a single function.
     def _numpy_ufunc_call(self, ufunc, *args, out=None, **kwargs):
         new_args = []
         for arg in args:
