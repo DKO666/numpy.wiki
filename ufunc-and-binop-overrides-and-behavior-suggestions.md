@@ -68,7 +68,7 @@ class MyNdarray(np.ArrayLike):
         return ufunc.reduce(a, out=out, **kwargs)
 ```
 
-# opt-out.2
+# opt-out.3
 
 ```
 class MyNdarray(object):
@@ -86,16 +86,17 @@ class MyNdarray(object):
         return True
 
     def __add__(self, other):
-        return self._numpy_ufunc_call(self.add, self, other)
+        return self.__numpy_ufunc__(self.add, "__call__", (self, other), {})
 
     def __radd__(self, other):
-        return self._numpy_ufunc_call(self.add, other, self)
+        return self.__numpy_ufunc__(self.add, "__call__", (other, self), {})
 
     def __iadd__(self, other):
-        if not self._can_handle(other):
-            raise TypeError("sorry, standard Python provides no way for "
-                            "the RHS object to perform an in-place operation")
-        return self._numpy_ufunc_call(self.add, self, other, out=self)
+        # IF we want to never give `other` the opportunity to do an out-of-place
+        # operation:
+        return np.add(self, other, out=self)
+        # OTHERWISE:
+        return self.__numpy_ufunc__(self.add, "__call__", (self, other), out=self)
 
     # ... repeat for every binop ...
 
