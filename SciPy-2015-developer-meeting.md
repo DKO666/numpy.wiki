@@ -11,6 +11,7 @@ Notes towards agenda (please add to this!):
   * Getting more developers / maintainers
     * "If we had money, what would we spend it on?"
     * Jaime suggests GSoC as a potential source
+  * Why is our mailing list and archive down every second week and what can we do about it?!
 
 * The BLAS problem: which BLAS should we be shipping on OS X and Windows? Do we dare use OpenBLAS yet?
 
