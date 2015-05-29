@@ -270,6 +270,11 @@ class MaskedArray(ndarray):
         except TypeError:
             return NotImplemented
 
+        # Alternatively (possibly more logical), we just let our content try.
+        result = self.data.__numpy_ufunc__(ufunc, method, i, args, **kwargs)
+        if result is NotImplemented:
+            return NotImplemented
+
         # ignore multiple outputs here for this example's sake.
         if result is not out:
             out = result.view(type(self))
