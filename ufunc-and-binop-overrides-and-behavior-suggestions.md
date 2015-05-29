@@ -427,8 +427,6 @@ class OptOutWrapper:
 
 ```
 class OptOutWrapper:
-    # __init__ and __numpy_ufunc__ are defined as on UfuncWrapper
-
     # add any necessary opt-out flags
 
     def __init__(self, values):
