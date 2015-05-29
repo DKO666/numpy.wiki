@@ -169,11 +169,11 @@ class ndarray():
         return self.__numpy_ufunc__(np.add, "__call__", 1, (other, self), {})
 
     def __iadd__(self, other):
-        result = self.__numpy_ufunc__(np.add, "__call__", 0, (self, other), out=self)
-        if result is NotImplemented and hasattr(other, '__numpy_ufunc__'):
-            # effectively, try `other.__iradd__(self)`.
-            result = other.__numpy_ufunc__(np.add, "__call__", 1, (self, other), out=self)
-        return result
+        # Here, we explicitly stick with python operator logic, which means that if
+        # self doesn't know what to do with other, but other does know what to do
+        # with self, this will not happen in-place.
+        return self.__numpy_ufunc__(np.add, "__call__", 0, (self, other), out=self)
+
     # ... repeat for every binop ...
     def __numpy_ufunc__(self, ufunc, method, i, args, **kwargs):
         new_args = []
@@ -303,7 +303,7 @@ class MyNdarray(object):
         return self.__numpy_ufunc__(np.add, "__call__", (other, self), {})
 
     def __iadd__(self, other):
-        # May need to be more careful; see ndarray above.
+        # See note on ndarray above.
         return self.__numpy_ufunc__(np.add, "__call__", (self, other), out=self)
 
     # ... repeat for every binop ...
