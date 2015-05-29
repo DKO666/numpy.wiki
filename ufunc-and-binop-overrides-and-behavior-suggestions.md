@@ -340,16 +340,26 @@ class UfuncWrapper:
         self.values = values
 
     def __numpy_ufunc__(self, ufunc, method, i, inputs, **kwargs):
-        # replace self with self.values in input before calling the ufunc again
-        inputs = tuple(x.values if x is self else x for x in input)
+        # replace self with self.values before calling the ufunc again
+        inputs = tuple(x.values if x is self else x for x in inputs)
+        if out is not None:
+            if not isinstance(out, tuple):
+                out = (out,)
+            out = tuple(x.values if x is self else x for x in out)
         # do the computation on unwrapped arrays
         result = getattr(ufunc, method)(*inputs, **kwargs)
         # now wrap the result
         return type(self)(result)
 
-    # binary ops should be defined by calling numpy ufuncs
+    # binary ops are defined by calling ufuncs
     def __add__(self, other):
         return np.add(self, other)
+    def __radd__(self, other):
+        return np.add(other, self)
+    def __iadd__(self, other):
+        return np.add(self, other, out=self)
+
+    # repeat for all binary ops... (could use a standard mixin)
 ```
 
 # opt-out-wrapper.1
@@ -362,21 +372,34 @@ class OptOutWrapper:
         # values should be an array-like object
         self.values = values
 
-    def __numpy_ufunc__(self, ufunc, method, i, inputs, **kwargs):
-        # replace self with self.values in input before calling the ufunc again
-        inputs = tuple(x.values if x is self else x for x in input)
+    def __numpy_ufunc__(self, ufunc, method, i, inputs, out=None, **kwargs):
+        # replace self with self.values before calling the ufunc again
+        inputs = tuple(x.values if x is self else x for x in inputs)
+        if out is not None:
+            if not isinstance(out, tuple):
+                out = (out,)
+            out = tuple(x.values if x is self else x for x in out)
         # do the computation on unwrapped arrays
-        result = getattr(ufunc, method)(*inputs, **kwargs)
+        result = getattr(ufunc, method)(*inputs, out=out, **kwargs)
         # now wrap the result
         return type(self)(result)
 
-    def _binary_op(self, op, other):
+    def _binary_op(self, op, other, reflexive=False):
         # we need to write another wrapper for binary operations to properly handle
         # passing off to the wrapped object
-        result = op(self.values, other)
+        if reflexive:
+            result = op(other, self.values)
+        else:
+            result = op(self.values, other)
         return type(self)(result)
 
-    # binary ops should be defined by calling numpy ufuncs
+    # binary ops use special _binary_op wrapper
     def __add__(self, other):
         return self._binary_op(operator.add, other)
+    def __iadd__(self, other):
+        return self._binary_op(operator.iadd, other)
+    def __radd__(self, other):
+        return self._binary_op(operator.add, other, reflexive=True)
+
+    # repeat for all binary ops...
 ```
