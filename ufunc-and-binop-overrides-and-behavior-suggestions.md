@@ -8,7 +8,7 @@ Let us assign a name and a revision number for each suggestion. Increment revisi
 
 # ufunc.2
 
-```
+```python
 class MyNdarray(object):
     _known_classes = (np.ndarray,)
 
@@ -69,7 +69,7 @@ class MyNdarray(object):
 
 # opt-out.3
 
-```
+```python
 class MyNdarray(object):
     __numpy_binop_override__ = True
 
@@ -143,7 +143,7 @@ class MyNdarray(object):
 # treat-as-ndarray-subclass.1
 
 Here, I first try to define how `ndarray` itself behaves, and then give an example of a container subclass as well as a different array-like (the latter is nearly identical to opt-out above).
-```
+```python
 class ndarray():
     def _can_handle(self, other):
         if isinstance(self, other):  # we're a subclass (or the same), so of course we can handle it.
@@ -329,4 +329,54 @@ class MyNdarray(object):
             else:
                 out = np.asarray(out)
         return ufunc.reduce(a, out=out, **kwargs)
+```
+
+# ufunc-wrapper.1
+
+```python
+class UfuncWrapper:
+    def __init__(self, values):
+        # values should be an array-like object
+        self.values = values
+
+    def __numpy_ufunc__(self, ufunc, method, i, inputs, **kwargs):
+        # replace self with self.values in input before calling the ufunc again
+        inputs = tuple(x.values if x is self else x for x in input)
+        # do the computation on unwrapped arrays
+        result = getattr(ufunc, method)(*inputs, **kwargs)
+        # now wrap the result
+        return type(self)(result)
+
+    # binary ops should be defined by calling numpy ufuncs
+    def __add__(self, other):
+        return np.add(self, other)
+```
+
+# opt-out-wrapper.1
+
+```python
+class OptOutWrapper:
+     # __init__ and __numpy_ufunc__ are defined as on UfuncWrapper
+
+    def __init__(self, values):
+        # values should be an array-like object
+        self.values = values
+
+    def __numpy_ufunc__(self, ufunc, method, i, inputs, **kwargs):
+        # replace self with self.values in input before calling the ufunc again
+        inputs = tuple(x.values if x is self else x for x in input)
+        # do the computation on unwrapped arrays
+        result = getattr(ufunc, method)(*inputs, **kwargs)
+        # now wrap the result
+        return type(self)(result)
+
+    def _binary_op(self, op, other):
+        # we need to write another wrapper for binary operations to properly handle
+        # passing off to the wrapped object
+        result = op(self.values, other)
+        return type(self)(result)
+
+    # binary ops should be defined by calling numpy ufuncs
+    def __add__(self, other):
+        return self._binary_op(operator.add, other)
 ```
