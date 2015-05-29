@@ -425,6 +425,7 @@ class OptOutWrapper:
 
 # opt-out-wrapper-direct-dispatch.1
 
+```
 class OptOutWrapper:
     # __init__ and __numpy_ufunc__ are defined as on UfuncWrapper
 
