@@ -362,7 +362,7 @@ class UfuncWrapper:
     # repeat for all binary ops... (could use a standard mixin)
 ```
 
-# opt-out-wrapper.2
+# opt-out-wrapper.1
 
 ```python
 class OptOutWrapper:
@@ -386,21 +386,22 @@ class OptOutWrapper:
         # now wrap the result
         return type(self)(result)
 
-    def _binary_op(self, op_name, other):
+    def _binary_op(self, op, other, reflexive=False):
         # we need to write another wrapper for binary operations to properly handle
         # passing off to the wrapped object
-        result = getattr(self.values, op_name, lambda x: NotImplemented)(other)
-        if result is not NotImplemented:
-            result = type(self)(result)
-        return result
+        if reflexive:
+            result = op(other, self.values)
+        else:
+            result = op(self.values, other)
+        return type(self)(result)
 
     # binary ops use special _binary_op wrapper
     def __add__(self, other):
-        return self._binary_op('__add__', other)
+        return self._binary_op(operator.add, other)
     def __iadd__(self, other):
-        return self._binary_op('__iadd__', other)
+        return self._binary_op(operator.iadd, other)
     def __radd__(self, other):
-        return self._binary_op('__radd__', other)
+        return self._binary_op(operator.add, other, reflexive=True)
 
     # repeat for all binary ops...
 ```
