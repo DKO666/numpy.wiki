@@ -140,9 +140,11 @@ class MyNdarray(object):
         return ufunc.reduce(a, out=out, **kwargs)
 ```
 
-# treat-as-ndarray-subclass.1
+# treat-as-ndarray-subclass.2
 
 Here, I first try to define how `ndarray` itself behaves, and then give an example of a container subclass as well as a different array-like (the latter is nearly identical to opt-out above).
+
+(update 2: correct MaskedArray)
 ```python
 class ndarray():
     def _can_handle(self, other):
@@ -255,9 +257,10 @@ class MaskedArray(ndarray):
                 else:
                     new_out.append(arg)
             kwargs['out'] = tuple(new_out)
-        # All arguments are now guaranteed not to be type(self) any more, so we call ndarray
-        # `__numpy_ufunc__` to deal with possible other types, if needed.
-        result = super(MaskedArray, self).__numpy_ufunc__(ufunc, method, i, args, **kwargs)
+        # All arguments are now guaranteed not to be type(self) any more, so we call
+        # the ufunc to deal with possible other types (e.g., if self.data defined
+        # __numpy_ufunc__, or one of the other arguments had one).
+        result = getattr(ufunc, method)(*args, **kwargs)
         # ignore multiple outputs here for this example's sake.
         if result is not out:
             out = result.view(type(self))
