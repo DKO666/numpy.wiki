@@ -190,6 +190,8 @@ class ndarray():
         # All arguments are now guaranteed to be ndarray, so could call into
         # function beyond any checks for `__numpy_ufunc__`, etc.
         kwargs['ndarray_only'] = True
+        # Note that we are guaranteed to work here, so we do not have to worry
+        # about catching possible TypeError
         return getattr(ufunc, method)(*args, **kwargs)
 
 
@@ -259,8 +261,15 @@ class MaskedArray(ndarray):
             kwargs['out'] = tuple(new_out)
         # All arguments are now guaranteed not to be type(self) any more, so we call
         # the ufunc to deal with possible other types (e.g., if self.data defined
-        # __numpy_ufunc__, or one of the other arguments had one).
-        result = getattr(ufunc, method)(*args, **kwargs)
+        # __numpy_ufunc__, or one of the other arguments had one). If this failes,
+        # we return NotImplemented, since possibly the other argument can handle
+        # MaskedArray even though it cannot handle our content (seems unlikely, but
+        # let's be proper).
+        try:
+            result = getattr(ufunc, method)(*args, **kwargs)
+        except TypeError:
+            return NotImplemented
+
         # ignore multiple outputs here for this example's sake.
         if result is not out:
             out = result.view(type(self))
