@@ -140,11 +140,12 @@ class MyNdarray(object):
         return ufunc.reduce(a, out=out, **kwargs)
 ```
 
-# treat-as-ndarray-subclass.2
+# treat-as-ndarray-subclass.3
 
 Here, I first try to define how `ndarray` itself behaves, and then give an example of a container subclass as well as a different array-like (the latter is nearly identical to opt-out above).
 
 (update 2: correct MaskedArray)
+(update 3: mention __iadd__ special treatment)
 ```python
 class ndarray():
     def _can_handle(self, other):
@@ -168,8 +169,11 @@ class ndarray():
         return self.__numpy_ufunc__(np.add, "__call__", 1, (other, self), {})
 
     def __iadd__(self, other):
-        return self.__numpy_ufunc__(np.add, "__call__", 0, (self, other), out=self)
-
+        result = self.__numpy_ufunc__(np.add, "__call__", 0, (self, other), out=self)
+        if result is NotImplemented and hasattr(other, '__numpy_ufunc__'):
+            # effectively, try `other.__iradd__(self)`.
+            result = other.__numpy_ufunc__(np.add, "__call__", 1, (self, other), out=self)
+        return result
     # ... repeat for every binop ...
     def __numpy_ufunc__(self, ufunc, method, i, args, **kwargs):
         new_args = []
@@ -299,6 +303,7 @@ class MyNdarray(object):
         return self.__numpy_ufunc__(np.add, "__call__", (other, self), {})
 
     def __iadd__(self, other):
+        # May need to be more careful; see ndarray above.
         return self.__numpy_ufunc__(np.add, "__call__", (self, other), out=self)
 
     # ... repeat for every binop ...
