@@ -18,7 +18,7 @@ Notes towards agenda (please add to this!):
 * Managing change:
   * Clarifying our policy on API compatibility -- official guidelines on what/how to deprecate, especially with regard to the C-API. How do we balance the trade-off between progress and compatibility.
   * ABI compatibility plans (cf. #5888)
-    * Is there any way to get out of the 100%-locked-in ABI we currently have without causing unacceptable collateral damage? (Example of something to aspire to: Python itself breaks ABI on every release but it's no big deal.)
+    * Is there any way to get out of the 100%-locked-in ABI we currently have without causing unacceptable collateral damage? (<opinion Nathaniel> Example of something to aspire to: Python itself breaks ABI on every release but it's no big deal. <reply Ralf> this is a big deal with large costs, hence https://www.python.org/dev/peps/pep-0384/)
 
 * Code-related questions:
   * Possible 2-5 year roadmaps:
@@ -28,8 +28,10 @@ Notes towards agenda (please add to this!):
     * Alternatives?
       * Nathaniel will sketch out a possible roadmap about decoupling arrays (data container) / dtypes (data type) / ufuncs (data operations), with the general goal of making it possible to swap in new container types, write new dtypes, and have ufuncs more flexibly work with both, with the general goal of letting `import numpy` remain the main API entry point even as new types of array libraries come into prominence?
   * using Cython in the NumPy core?
-  * Making `np.random` implementation evolveable
+  * Making `np.random` implementation evolveable (Ralf: decided on, can we remove this item?)
   * Possibilities for making vectorized indexing less confusing (e.g. the idea of an `.oindex` attribute)
   * Future of the Matrix class. Have an official position on the future of the Matrix class.
   * Ditto for masked Arrays. (Chuck says: _Masked arrays are an important part of the scipy stack and we should modernize them and make them more maintainable. I like the idea that masked arrays should be a container class, which probably means that either the current inheritance from ndarray needs to be hidden, or possibly a new implementation needs to be done. This also ties into the numpy_ufunc discussion._)
   * Do we have any plan on what to do with the overlap between `numpy.linalg` and `scipy.linalg`? (NB: [libflame](http://www.cs.utexas.edu/~flame/web/libFLAME.html) provides a complete LAPACK implementation with no C, and we can probably track down the [main author](http://www.cs.utexas.edu/~field/) at the conference if we want.)
+  * Same question for the overlap between `numpy.fft` and `scipy.fftpack`.
+  * Adding benchmarks (using `asv` probably, similar to `scipy/benchmarks`).
