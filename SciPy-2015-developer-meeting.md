@@ -34,4 +34,5 @@ Notes towards agenda (please add to this!):
   * Ditto for masked Arrays. (Chuck says: _Masked arrays are an important part of the scipy stack and we should modernize them and make them more maintainable. I like the idea that masked arrays should be a container class, which probably means that either the current inheritance from ndarray needs to be hidden, or possibly a new implementation needs to be done. This also ties into the numpy_ufunc discussion._)
   * Do we have any plan on what to do with the overlap between `numpy.linalg` and `scipy.linalg`? (NB: [libflame](http://www.cs.utexas.edu/~flame/web/libFLAME.html) provides a complete LAPACK implementation with no C, and we can probably track down the [main author](http://www.cs.utexas.edu/~field/) at the conference if we want.)
   * Same question for the overlap between `numpy.fft` and `scipy.fftpack`.
+  * Can/should we make numpy less aggressive about creating object arrays? (#5303, #5353)
   * Adding benchmarks (using `asv` probably, similar to `scipy/benchmarks`).
