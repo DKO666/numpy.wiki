@@ -38,3 +38,8 @@ Notes towards agenda (please add to this!):
   * Same question for the overlap between `numpy.fft` and `scipy.fftpack`.
   * Can/should we make numpy less aggressive about creating object arrays? (#5303, #5353)
   * Adding benchmarks (using `asv` probably, similar to `scipy/benchmarks`).
+
+
+= Community feedback =
+
+@shoyer sez: "unfortunately I will miss the meeting, but my wishlist can be summarized in two word: better dtypes! and better hooks for array-like classes. but really, what pandas needs is extensible dtypes"
