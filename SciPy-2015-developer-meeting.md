@@ -40,6 +40,6 @@ Notes towards agenda (please add to this!):
   * Adding benchmarks (using `asv` probably, similar to `scipy/benchmarks`).
 
 
-= Community feedback =
+# Community feedback
 
 @shoyer sez: "unfortunately I will miss the meeting, but my wishlist can be summarized in two word: better dtypes! and better hooks for array-like classes. but really, what pandas needs is extensible dtypes"
