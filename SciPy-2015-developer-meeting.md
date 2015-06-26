@@ -1,5 +1,7 @@
 Logistics: the main meeting will be **July 7** (the second day of tutorials, the day before the conference proper starts) at the ATT Center (same place as the conference), where we have a room reserved for 15-20 people with a whiteboard and TV with audiovisual hookups. (Many thanks to Jill Cowan and the SciPy organizers for arranging this!)
 
+We'll also be doing a [preparatory call](http://mail.scipy.org/pipermail/numpy-discussion/2015-June/073111.html) sometime this week -- please fill out [the doodle](http://doodle.com/6b4s6thqt9xt4vnh) if you're interested.
+
 If you are reading this and interested in any of the topics below, then you're invited!
 
 Notes towards agenda (please add to this!):
