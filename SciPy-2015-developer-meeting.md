@@ -40,6 +40,8 @@ Notes towards agenda (please add to this!):
   * Adding benchmarks (using `asv` probably, similar to `scipy/benchmarks`).
 
 
-# Community feedback
+# Downstream feedback
 
-@shoyer sez: "unfortunately I will miss the meeting, but my wishlist can be summarized in two word: better dtypes! and better hooks for array-like classes. but really, what pandas needs is extensible dtypes"
+@shoyer (pandas, [xray](https://github.com/xray/xray)) sez: "unfortunately I will miss the meeting, but my wishlist can be summarized in two word: better dtypes! and better hooks for array-like classes. but really, what pandas needs is extensible dtypes"
+
+@jreback (pandas) will be around in the afternoon
