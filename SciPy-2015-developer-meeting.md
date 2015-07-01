@@ -1,35 +1,43 @@
 Logistics: the main meeting will be **July 7** (the second day of tutorials, the day before the conference proper starts) at the ATT Center (same place as the conference), where we have a room reserved for 15-20 people with a whiteboard and TV with audiovisual hookups. (Many thanks to Jill Cowan and the SciPy organizers for arranging this!)
 
-We'll also be doing a [preparatory call](http://mail.scipy.org/pipermail/numpy-discussion/2015-June/073111.html) sometime this week -- please fill out [the doodle](http://doodle.com/6b4s6thqt9xt4vnh) if you're interested.
-
 If you are reading this and interested in any of the topics below, then you're invited!
+
+We'll also be doing a [preparatory call](http://mail.scipy.org/pipermail/numpy-discussion/2015-June/073111.html) on July 2 at 20:00 UTC (= 1pm California / 4pm New York / 9pm London / 10pm Amsterdam).
+
+There will also be two followup events for those at SciPy:
+* NumPy BoF (Thursday, 5:30pm, Room 203): thinking we'll use this to summarize the outcomes from the meeting for the broader community, and get feedback ditto?
+* NumPy sprint
 
 Notes towards agenda (please add to this!):
 
-* Project / organizational stuff:
-  * We should formalize our relationship NumFOCUS (requires paperwork etc.)
-  * Should we be formalizing our governance more generally? (E.g. procedures for decision making, assigning commit bits, etc.)
-  * Release process -- is it doing what we want? Can we do better?
-  * Getting more developers / maintainers
-    * "If we had money, what would we spend it on?"
-    * Jaime suggests GSoC as a potential source
-  * Why is our mailing list and archive down every second week and what can we do about it?!
+* Overall goal of meeting: ?
 
-* The BLAS problem: which BLAS should we be shipping on OS X and Windows? Do we dare use OpenBLAS yet?
+* Big picture / organization / project-level goals stuff:
+  * How do we make decisions? (about APIs, commit bits, resources, ...) Are we happy with our strategies for managing disagreements? ("governance")
 
-* Managing change:
-  * Clarifying our policy on API compatibility -- official guidelines on what/how to deprecate, especially with regard to the C-API. How do we balance the trade-off between progress and compatibility.
-  * ABI compatibility plans (cf. #5888)
-    * Is there any way to get out of the 100%-locked-in ABI we currently have without causing unacceptable collateral damage? (<opinion Nathaniel> Example of something to aspire to: Python itself breaks ABI on every release but it's no big deal. <reply Ralf> this is a big deal with large costs, hence https://www.python.org/dev/peps/pep-0384/)
+  * How can we attract more resources (volunteers, $$$, ...), and should we try? If we had money, what would we spend it on?
+    * Jaime: suggests taking more advantage of GSoC as a source of interns / money
+    * Nathaniel: has a call scheduled July 6 with [Josh Greenberg](http://www.sloan.org/about-the-foundation/staff-directory/show-staff/show/people/joshua-m-greenberg/) to discuss funding possibilites; will report back.
 
-* Code-related questions:
-  * Possible 2-5 year roadmaps:
+  * Where are we going? Possible 2-5 year roadmaps:
     * Continue on as we have been?
     * Focus on putting down the shades and locking up to make way for another project?
-    * numpy2?
+    * numpy 2.0?
     * Alternatives?
       * Nathaniel will sketch out a possible roadmap about decoupling arrays (data container) / dtypes (data type) / ufuncs (data operations), with the general goal of making it possible to swap in new container types, write new dtypes, and have ufuncs more flexibly work with both, with the general goal of letting `import numpy` remain the main API entry point even as new types of array libraries come into prominence?
+      * One option: have a few people present a few possible visions
+  * Clarifying our policy on compatibility -- how do we balance the trade-off between progress and compatibility, for Python APIs versus C APIs, etc.
+    * Again, maybe useful to have a few views presented? Do we even disagree enough for this to be useful? :-)
+    * ABI compatibility plans (cf. #5888)
+      * Is there any way to get out of the 100%-locked-in ABI we currently have without causing unacceptable collateral damage? (<opinion Nathaniel> Example of something to aspire to: Python itself breaks ABI on every release but it's no big deal. <reply Ralf> this is a big deal with large costs, hence https://www.python.org/dev/peps/pep-0384/) Should we just break ABI occasionally, ...?
+
+  * Release process -- is it doing what we want? Would something else be easier/more effective/...?
+
+* Less big picture but still maybe worth talking about:
+  * We need to formalize our relationship with NumFOCUS (requires paperwork, organizing a committee, etc.). Would be good to make concrete progress on this while everyone is there and just get it done.
+  * Why is our mailing list and archive down every second week and what can we do about it?!
   * using Cython in the NumPy core?
+  * The BLAS problem: which BLAS should we be shipping on OS X and Windows? Do we dare use OpenBLAS yet?
   * Making `np.random` implementation evolveable (Ralf: decided on, can we remove this item?)
   * Possibilities for making vectorized indexing less confusing (e.g. the idea of an `.oindex` attribute)
   * Future of the Matrix class. Have an official position on the future of the Matrix class.
@@ -38,7 +46,7 @@ Notes towards agenda (please add to this!):
   * Same question for the overlap between `numpy.fft` and `scipy.fftpack`.
   * Can/should we make numpy less aggressive about creating object arrays? (#5303, #5353)
   * Adding benchmarks (using `asv` probably, similar to `scipy/benchmarks`).
-
+  * ...
 
 # Downstream feedback
 
