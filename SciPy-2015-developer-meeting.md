@@ -62,7 +62,7 @@ Notes towards agenda (please add to this!):
 >
 > categoricals
 
-Mark Wiebe:
+Mark Wiebe: isn't getting in until the evening, so will miss the meeting proper, but sez:
 
 > From the point of view of numpy's future, my original goals with joining its development were approximately to push it into becoming a bigger tent project, in particular to eventually enable collaboration between the industry I started in, computer graphics, and the scientific python community. This is something I now see as more practically achievable with dynd, though there that won't come in the short term either. For numpy, I think the main mission should be supporting the needs of the existing user-base and interoperating well with dynd, pandas, and all the other projects experimenting in related but different ways.
 
