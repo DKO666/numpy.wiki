@@ -52,4 +52,18 @@ Notes towards agenda (please add to this!):
 
 @shoyer (pandas, [xray](https://github.com/xray/xray)) sez: "unfortunately I will miss the meeting, but my wishlist can be summarized in two word: better dtypes! and better hooks for array-like classes. but really, what pandas needs is extensible dtypes"
 
-@jreback (pandas) will be around in the afternoon
+@jreback (pandas) will be around in the afternoon, and in addition to #5329 has a laundry list:
+
+> missing value support for ints
+>
+> fix datetime display issue (none of this local tz stuff)
+>
+> support for datetimes with tz
+>
+> categoricals
+
+Mark Wiebe:
+
+> From the point of view of numpy's future, my original goals with joining its development were approximately to push it into becoming a bigger tent project, in particular to eventually enable collaboration between the industry I started in, computer graphics, and the scientific python community. This is something I now see as more practically achievable with dynd, though there that won't come in the short term either. For numpy, I think the main mission should be supporting the needs of the existing user-base and interoperating well with dynd, pandas, and all the other projects experimenting in related but different ways.
+
+> For making my life easier with dynd, I'm not sure there's a whole lot more than than having the two projects be amicable. One thing that may be of interest is coming up with a mechanism so dynd and numpy dtypes are a bit more interoperable. Right now, constructing a dynd dtype from a numpy dtype works, but the opposite does not.
