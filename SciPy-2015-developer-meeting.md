@@ -52,7 +52,7 @@ Notes towards agenda (please add to this!):
 
 @shoyer (pandas, [xray](https://github.com/xray/xray)) sez: "unfortunately I will miss the meeting, but my wishlist can be summarized in two word: better dtypes! and better hooks for array-like classes. but really, what pandas needs is extensible dtypes"
 
-@jreback (pandas) will be around in the afternoon, and in addition to #5329 has a laundry list:
+@jreback (pandas) will be around in the afternoon, and in addition to [#5329](https://github.com/numpy/numpy/issues/5329) has a laundry list:
 
 > missing value support for ints
 >
