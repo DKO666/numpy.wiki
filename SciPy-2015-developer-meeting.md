@@ -4,6 +4,8 @@ If you are reading this and interested in any of the topics below, then you're i
 
 We'll also be doing a [preparatory call](http://mail.scipy.org/pipermail/numpy-discussion/2015-June/073111.html) on July 2 at 20:00 UTC (= 1pm California / 4pm New York / 9pm London / 10pm Amsterdam).
 
+[Preparatory call agenda/notes](https://docs.google.com/document/d/11KC2p3cCsbDVjLcQSCehUiWGyWDNCyOunKfrO7Q7m3E/edit#heading=h.n8764473cnig)
+
 There will also be two followup events for those at SciPy:
 * NumPy BoF (Thursday, 5:30pm, Room 203): thinking we'll use this to summarize the outcomes from the meeting for the broader community, and get feedback ditto?
 * NumPy sprint
