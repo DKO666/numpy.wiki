@@ -19,6 +19,8 @@ Notes towards agenda (please add to this!):
   * Writing down a high-level roadmap, with sketches of some of the bigger topics (approachable dtype, ufuncs changes, Cython in numpy core, etc.).
   * Moving forward on formalizing and documenting our governance model
 
+Possible main deliverable (?): a TODO list of documents to write (roadmap, change policy, governance policy, ...) together with agreement on their general contents
+
 * Big picture / organization / project-level goals stuff:
   * How do we make decisions? (about APIs, commit bits, resources, ...) Are we happy with our strategies for managing disagreements? ("governance")
     * Resources: [some background reading that it would be great if everyone could do to come prepared](http://mail.scipy.org/pipermail/numpy-discussion/2015-July/073140.html)
