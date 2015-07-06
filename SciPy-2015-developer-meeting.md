@@ -19,7 +19,7 @@ Notes towards agenda (please add to this!):
   * Writing down a high-level roadmap, with sketches of some of the bigger topics (approachable dtype, ufuncs changes, Cython in numpy core, etc.).
   * Moving forward on formalizing and documenting our governance model
 
-Possible main deliverable (?): a TODO list of documents to write (roadmap, change policy, governance policy, ...) together with agreement on their general contents
+* Possible main deliverable (?): a TODO list of documents to write (roadmap, change policy, governance policy, ...) together with agreement on their general contents
 
 * Big picture / organization / project-level goals stuff:
   * How do we make decisions? (about APIs, commit bits, resources, ...) Are we happy with our strategies for managing disagreements? ("governance")
