@@ -4,6 +4,10 @@ Time: We'll get started at **9:30 am** and go from there
 
 Place: Room **PDR 1** ("Private Dining Room 1"), which is **across the courtyard on the hotel side of the AT&T Center**. ("You will enter through the Carillon Restaurant and head up the stairs. You are welcome to check with me at the registration desk or with any of the AT&T Center staff for more complete directions. You have the room reserved from 8:00 am to 5:00 pm. (The At&T Center does not serve snacks in that room, but you are welcome to break and pop over to the Tejas room or the first floor of the Conference Center and join the tutorial attendees for a break. Breakfast served until 9:00; morning snacks until 10:30 and afternoon snacks from 2:15-3:45." Many thanks to Jill Cowan and the SciPy organizers for arranging this!)
 
+Remote access: https://ucberkeley.bluejeans.com/3308071044/
+
+Shared notes: https://docs.google.com/document/d/1IJcYdsHtk8MVAM4AZqFDBSf_nVG-mrB4Tv2bh9u1g4Y/edit?usp=sharing
+
 Who: If you are reading this and interested in any of the topics below, then you're invited!
 
 We also did a [preparatory call](http://mail.scipy.org/pipermail/numpy-discussion/2015-June/073111.html) on July 2 at 20:00 UTC. Here's the [preparatory call agenda/notes](https://docs.google.com/document/d/11KC2p3cCsbDVjLcQSCehUiWGyWDNCyOunKfrO7Q7m3E/edit#heading=h.n8764473cnig)
