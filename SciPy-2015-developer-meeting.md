@@ -14,6 +14,7 @@ We also did a [preparatory call](http://mail.scipy.org/pipermail/numpy-discussio
 
 There will also be two followup events for those at SciPy:
 * NumPy BoF (Thursday, 5:30pm, Room 203): thinking we'll use this to summarize the outcomes from the meeting for the broader community, and get feedback ditto?
+  * [notes from the BoF](https://docs.google.com/document/d/11AuTPms5dIPo04JaBOWEoebXfk-tUzEZ-CvFnLIt33w/edit)
 * NumPy sprint
 
 Notes towards agenda (please add to this!):
