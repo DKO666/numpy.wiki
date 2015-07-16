@@ -431,18 +431,14 @@ class MyNdarray(object):
     _known_classes = (SomeNonArrayLikeClass,)
 
     def __add__(self, other):
-        if getattr(other, "__numpy_binop__", True):
+        if getattr(other, "__numpy_binop__", True) or isinstance(other, self._known_classes):
             return np.add(self, other)
-        elif isinstance(other, self._known_classes):
-            # ... do something, e.g. call np.add(self, other)
         else:
             return NotImplemented
 
     def __radd__(self, other):
-        if getattr(other, "__numpy_binop__", True):
+        if getattr(other, "__numpy_binop__", True) or isinstance(other, self._known_classes):
             return np.add(other, self)
-        elif isinstance(other, self._known_classes):
-            # ... do something, e.g. call np.add(self, other)
         else:
             return NotImplemented
 
@@ -450,10 +446,8 @@ class MyNdarray(object):
         # IF we want to enforce += allows only array-likes
         return self.__numpy_ufunc__(self.add, "__call__", (self, other), out=self)
         # OTHERWISE:
-        if getattr(other, "__numpy_binop__", True):
+        if getattr(other, "__numpy_binop__", True) or isinstance(other, self._known_classes):
             return np.add(self, other, out=self)
-        elif isinstance(other, self._known_classes):
-            # ... do something, e.g. call np.add(self, other)
         else:
             return NotImplemented
 
