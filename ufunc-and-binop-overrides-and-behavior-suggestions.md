@@ -438,6 +438,8 @@ class MyNdarray(object):
     # The argument can be made that automatic cast of buffers etc to ndarrays
     # should not be made in binops --- if you want to use a buffer like an array,
     # cast it to an array.
+    # Note that removing edges from a valid dispatch graph cannot break
+    # validity of the graph, so changing the default is fine.
 
     def __add__(self, other):
         if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
