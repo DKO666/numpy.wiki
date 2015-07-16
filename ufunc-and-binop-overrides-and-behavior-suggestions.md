@@ -461,7 +461,7 @@ class MyNdarray(object):
 
     def __iadd__(self, other):
         # IF we want to enforce += allows only array-likes
-        return self.__numpy_ufunc__(self.add, "__call__", (self, other), out=self)
+        return np.add(self, other, out=self)
         # OTHERWISE:
         if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
             return np.add(self, other, out=self)
