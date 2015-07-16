@@ -444,14 +444,18 @@ class MyNdarray(object):
     # validity of the graph, so changing the default is fine.
 
     def __add__(self, other):
-        if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
+        if getattr(other, "__numpy_binop__", _default_value):
             return np.add(self, other)
+        elif isinstance(other, self._known_classes):
+            return np.add(self, np.asarray(other))   # for example
         else:
             return NotImplemented
 
     def __radd__(self, other):
-        if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
+        if getattr(other, "__numpy_binop__", _default_value):
             return np.add(other, self)
+        elif isinstance(other, self._known_classes):
+            return np.add(self, np.asarray(other))   # for example
         else:
             return NotImplemented
 
