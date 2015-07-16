@@ -426,6 +426,7 @@ class OptOutWrapper:
 Example restricting numpy-like binop handling within an interface:
 ```
 class MyNdarray(object):
+    # Separate flag; the other option would be to use presence of __numpy_ufunc__ to decide.
     __numpy_binop__ = True
 
     _known_classes = (SomeNonArrayLikeClass,)
