@@ -430,14 +430,23 @@ class MyNdarray(object):
 
     _known_classes = (SomeNonArrayLikeClass,)
 
+    # The default value of the flag for numpy.ndarray is likely fixed to True:
+    _default_value = True
+    # However, new classes might want to be better citizens and do instead:
+    _default_value = False
+    _known_classes += (float, int, np.generic)
+    # The argument can be made that automatic cast of buffers etc to ndarrays
+    # should not be made in binops --- if you want to use a buffer like an array,
+    # cast it to an array.
+
     def __add__(self, other):
-        if getattr(other, "__numpy_binop__", True) or isinstance(other, self._known_classes):
+        if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
             return np.add(self, other)
         else:
             return NotImplemented
 
     def __radd__(self, other):
-        if getattr(other, "__numpy_binop__", True) or isinstance(other, self._known_classes):
+        if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
             return np.add(other, self)
         else:
             return NotImplemented
@@ -446,7 +455,7 @@ class MyNdarray(object):
         # IF we want to enforce += allows only array-likes
         return self.__numpy_ufunc__(self.add, "__call__", (self, other), out=self)
         # OTHERWISE:
-        if getattr(other, "__numpy_binop__", True) or isinstance(other, self._known_classes):
+        if getattr(other, "__numpy_binop__", _default_value) or isinstance(other, self._known_classes):
             return np.add(self, other, out=self)
         else:
             return NotImplemented
