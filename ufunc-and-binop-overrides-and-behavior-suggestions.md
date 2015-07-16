@@ -420,3 +420,90 @@ class OptOutWrapper:
 
     # repeat for all binary ops...
 ```
+
+# interfaces.1
+
+Example restricting numpy-like binop handling within an interface:
+```
+class MyNdarray(object):
+    __numpy_binop__ = True
+
+    _known_classes = (SomeNonArrayLikeClass,)
+
+    def __add__(self, other):
+        if getattr(other, "__numpy_binop__", True):
+            return np.add(self, other)
+        elif isinstance(other, self._known_classes):
+            # ... do something, e.g. call np.add(self, other)
+        else:
+            return NotImplemented
+
+    def __radd__(self, other):
+        if getattr(other, "__numpy_binop__", True):
+            return np.add(other, self)
+        elif isinstance(other, self._known_classes):
+            # ... do something, e.g. call np.add(self, other)
+        else:
+            return NotImplemented
+
+    def __iadd__(self, other):
+        # IF we want to enforce += allows only array-likes
+        return self.__numpy_ufunc__(self.add, "__call__", (self, other), out=self)
+        # OTHERWISE:
+        if getattr(other, "__numpy_binop__", True):
+            return np.add(self, other, out=self)
+        elif isinstance(other, self._known_classes):
+            # ... do something, e.g. call np.add(self, other)
+        else:
+            return NotImplemented
+
+    # ... repeat for every binop ...
+
+    def _can_handle(self, other):
+        if isinstance(other, self._known_classes + (self.__class__,)):
+            return True
+        if hasattr(other, "__numpy_ufunc__"):
+            return False
+        return True
+
+    # Implementation of __numpy_ufunc__ is the same as in ufunc.1 above
+
+    def __numpy_ufunc__(self, ufunc, method, args, kwargs):
+        if method == "__call__":
+            return self._numpy_ufunc_call(ufunc, *args, **kwargs)
+        elif method == "reduce":
+            return self._numpy_ufunc_reduce(ufunc, *args, **kwargs)
+        else:
+            raise NotImplementedError("it's just an example ok")
+
+    def _numpy_ufunc_call(self, ufunc, *args, out=None, **kwargs):
+        new_args = []
+        for arg in args:
+            if not self._can_handle(arg):
+                return NotImplemented
+            new_args.append(np.asarray(arg))
+        args = new_args
+        if out is not None:
+            if not isinstance(out, tuple):
+                out = (out,)
+            new_out = []
+            for arg in out:
+                if not self._can_handle(arg):
+                    return NotImplemented
+                new_out.append(np.asarray(arg))
+            out = tuple(new_out)
+        return ufunc(*args, out=out, **kwargs)
+
+    def _numpy_ufunc_reduce(self, a, out=None, **kwargs):
+        if not self._can_handle(a):
+            return NotImplemented
+        else:
+            a = np.asarray(a)
+        if out is not None:
+            if not self._can_handle(out):
+                return NotImplemented
+            else:
+                out = np.asarray(out)
+        return ufunc.reduce(a, out=out, **kwargs)
+
+```
