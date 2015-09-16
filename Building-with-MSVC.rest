@@ -40,7 +40,7 @@ Unfortunately there is no equivalent to the Python 2.7 installer for MSVS
 2008, so the installation is rather more complicated, if you want to be able
 to do 32- and 64- bit installs.
 
-The procudure is:
+The procedure is:
 
 * Install MSVC++ 2010, last found here: http://www.visualstudio.com/en-us/downloads/download-visual-studio-vs#DownloadFamilies_4
 * For 64-bit support you will need the WinSDK 7.1 package.
