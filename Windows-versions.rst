@@ -25,11 +25,12 @@ Here are the percentages of Windows versions `analyzed
 automated crash reports of `8 May 2014
 <https://crash-analysis.mozilla.com/crash_analysis/20140508/20140508-pub-crashdata.csv.gz>`_
 
-=============== ============ ===== ====  ===== ==== ====
-Source          Date         8/8.1 7     Vista XP    <XP
-=============== ============ ===== ====  ===== ==== ====
-Firefox crashes   8 May 2014 10.1  61.5  4.8   23.5  0.0
-=============== ============ ===== ====  ===== ==== ====
+=============== ============ ===== ===== ====  ===== ==== ====
+Source          Date         10    8/8.1 7     Vista XP    <XP
+=============== ============ ===== ===== ====  ===== ==== ====
+Firefox crashes   8 May 2014       10.1  61.5  4.8   23.5  0.0
+Firefox crashes 20 Sept 2015  11.8 14.7  63.5  4.2   5.8   0.0
+=============== ============ ===== ===== ====  ===== ==== ====
 
 The game site Steam has a `hardware survey
 <http://store.steampowered.com/hwsurvey?platform=pc>`_ with these numbers for
@@ -44,13 +45,23 @@ April 2014:
 % 64 bits       96.2  80.2  65.7  5.0  0.0
 =============== ===== ====  ===== ==== ====
 
+Steam survery for December 2014:
+
+=============== ===== ===== ====  ===== ====
+32 or 64 bits?  10    8/8.1 7     Vista XP
+=============== ===== ===== ====  ===== ====
+32 bits          1.0   0.6   7.8  0.3   2.2
+64 bits         28.8  18.6  35.6  0.2     0
+% 64 bits       96.6  96.9  82.0  36.0    0
+=============== ===== ===== ====  ===== ====
+
 Gamers tend to have high performance machines, this might also be true for
 scientists doing numerical computing.
 
-Of 64 bit versions of Windows, 96.6% have Windows 7 or greater::
+Of 64 bit versions of Windows, 99.7% have Windows 7 or greater::
 
-    >>> b64 = [23.9, 52.5, 2.4, 0.3]
-    >>> print(sum(b64[:2]) / sum(b64) * 100)
+    >>> b64 = [28.8, 18.6, 35.6, 0.2, 0]
+    >>> print(sum(b64[:3]) / sum(b64) * 100)
 
 **********
 SSE / SSE2
@@ -77,14 +88,19 @@ Here's the same analysis at 3-monthly intervals since then::
     20140401-pub-crashdata.csv.gz: 1.12
     20140701-pub-crashdata.csv.gz: 0.95
 
+More recently::
+
+    20150920-pub-crashdata.csv.gz: 0.50
+
 See `analyze_crashes.py
 <https://gist.github.com/matthew-brett/9cb5274f7451a3eb8fc0>`_.
 
-So we appear to be at about one percent non-SSE2 Windows machines for Firefox
-crashes.
+So we appear to be at about half of one percent non-SSE2 Windows machines for
+Firefox crashes.
 
-The `Steam hardware survey <http://store.steampowered.com/hwsurvey>`_ has 99.96%
-of Windows users with SSE2 in April 2014.
+The `Steam hardware survey <http://store.steampowered.com/hwsurvey>`_ has
+99.96% of Windows users with SSE2 in April 2014.  By December 2015 this figure
+was 99.99% with 99.93% having SSE3.
 
 .. _Netmarketshare: http://www.netmarketshare.com
 .. _w3 schools: http://www.w3schools.com/browsers/browsers_os.asp
