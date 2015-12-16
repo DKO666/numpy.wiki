@@ -24,6 +24,8 @@ Here are the percentages of Windows versions `analyzed
 <https://gist.github.com/matthew-brett/c58e752bee7deea6ce56>`_ from the Firefox
 automated crash reports of `8 May 2014
 <https://crash-analysis.mozilla.com/crash_analysis/20140508/20140508-pub-crashdata.csv.gz>`_
+and `20 September 2015
+<https://crash-analysis.mozilla.com/crash_analysis/20150920/20150920-pub-crashdata.csv.gz>`_.
 
 =============== ============ ===== ===== ====  ===== ==== ====
 Source          Date         10    8/8.1 7     Vista XP    <XP
@@ -45,7 +47,7 @@ April 2014:
 % 64 bits       96.2  80.2  65.7  5.0  0.0
 =============== ===== ====  ===== ==== ====
 
-Steam survery for December 2014:
+Steam survey for December 2014:
 
 =============== ===== ===== ====  ===== ====
 32 or 64 bits?  10    8/8.1 7     Vista XP
