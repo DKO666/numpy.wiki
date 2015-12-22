@@ -47,7 +47,7 @@ April 2014:
 % 64 bits       96.2  80.2  65.7  5.0  0.0
 =============== ===== ====  ===== ==== ====
 
-Steam survey for December 2014:
+Steam survey for December 2015:
 
 =============== ===== ===== ====  ===== ====
 32 or 64 bits?  10    8/8.1 7     Vista XP
