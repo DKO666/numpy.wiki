@@ -12,4 +12,5 @@ Welcome to the numpy wiki!
 * [[Mingw static toolchain]]
 * [[Windows DLL notes]]
 * [[Windows versions]]
+* [[Whats with Windows builds]]
 * See also [[BLAS desiderata]]
