@@ -3,7 +3,7 @@ What's up with numpy and Windows?
 #################################
 
 If you're on Linux, you are probably used to your package manager.  You want
-the basis scipy packages, so you do something like::
+the basic scipy packages, so you do something like::
 
     sudo apt-get install python-numpy python-scipy python-matplotlib
 
@@ -46,10 +46,9 @@ not at all easy for the following reasons.  See : `mingwpy background
   and compiling ATLAS with Visual Studio is not supported.  Thus we need
   another compiler.  This is likely to be `mingw <http://mingw.org/>`_ or
   `mingw-w64 <http://mingw-w64.org>`_.  The current (December 2015) release
-  build process for Windows uses an old copy of mingw, which does not have
-  gfortran.  mingw cannot build 64-bit applications, nor can it build
-  libraries compatible with libraries built with MSVC 14 / 2015 (Python 3.5 is
-  built with MSVC 14);
+  build process for Windows uses an old copy of mingw.  mingw cannot build
+  64-bit applications, nor can it build libraries compatible with libraries
+  built with MSVC 14 / 2015 (Python 3.5 is built with MSVC 14);
 * Mingw-w64 is the obvious choice for a compiler, but it has some numerical
   problems due to differences in gcc default / MSVC default floating point
   precision (see `math precision issues
