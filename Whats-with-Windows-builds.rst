@@ -32,16 +32,16 @@ likely be painful to use for any significant numerical work.
 
 The obvious thing for us numpy-ers to do, is to compile up Windows binary
 wheels that do include a fast BLAS / LAPACK library.  Unfortunately, this is
-not at all easy for the following reasons.  See : `mingpy background
-<http://mingwpy.github.io/background.html>`_ and `mingpy issues
+not at all easy for the following reasons.  See : `mingwpy background
+<http://mingwpy.github.io/background.html>`_ and `mingwpy issues
 <http://mingwpy.github.io/issues.html>`_ for more detail.
 
 * The choice of BLAS / LAPACK library is not clear : see
   [[Numerical software on Windows]].  In particular there are still some
   problems with OpenBLAS that need resolving;
 * The standard Python.org Windows installers use MS Visual C++.  We can't use
-  MSVC++ to compile scipy because we need a Fortran compiler.  Compiling
-  OpenBLAS with Visual Studio gives `poor performance
+  MSVC++ on its own to compile scipy because we need a Fortran compiler.
+  Compiling OpenBLAS with Visual Studio gives `poor performance
   <https://github.com/xianyi/OpenBLAS/wiki/How-to-use-OpenBLAS-in-Microsoft-Visual-Studio#2-cmake-and-visual-studio>`_,
   and compiling ATLAS with Visual Studio is not supported.  Thus we need
   another compiler.  This is likely to be `mingw <http://mingw.org/>`_ or
@@ -53,7 +53,7 @@ not at all easy for the following reasons.  See : `mingpy background
 * Mingw-w64 is the obvious choice for a compiler, but it has some numerical
   problems due to differences in gcc default / MSVC default floating point
   precision (see `math precision issues
-  <http://mingwpy.github.io/issues.html#math-precision-issues>`_.  These give
+  <http://mingwpy.github.io/issues.html#math-precision-issues>`_).  These give
   some floating point errors on numpy / scipy testing.  Mingw-w64, like mingw,
   cannot yet link to the MSVC 14 / 2015 runtimes needed for Python 3.5
   extensions.
