@@ -37,8 +37,8 @@ not at all easy for the following reasons.  See : `mingwpy background
 <http://mingwpy.github.io/issues.html>`_ for more detail.
 
 * The choice of BLAS / LAPACK library is not clear : see
-  [[Numerical software on Windows]].  In particular there are still some
-  problems with OpenBLAS that need resolving;
+  http://mingwpy.github.io/blas_lapack.html.  In particular there are still
+  some problems with OpenBLAS that need resolving;
 * The standard Python.org Windows installers use MS Visual C++.  We can't use
   MSVC++ on its own to compile scipy because we need a Fortran compiler.
   Compiling OpenBLAS with Visual Studio gives `poor performance
