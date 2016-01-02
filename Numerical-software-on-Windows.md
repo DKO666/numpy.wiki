@@ -132,6 +132,11 @@ The options for a 64-bit Fortran compiler on Windows are:
   IDE and package manager.  It is free to download, but will disable some of
   the features of the IDE [after 30 days](http://simplyfortran.com/download)
   unless you register. Registration costs $99.
+* (At some point) [PGI LLVM Fortran
+  compiler](https://www.llnl.gov/news/nnsa-national-labs-team-nvidia-develop-open-source-fortran-compiler-technology).
+  Announced in November 2015, this "multi-year" project is expected to appear
+  as a source code release by ["late
+  2016"](http://lists.llvm.org/pipermail/llvm-dev/2015-November/092404.html).
 
 If all Fortran code is compatible with Fortran 77, it is also possible to
 compile the Fortran code with a C compiler by converting the Fortran code to C
