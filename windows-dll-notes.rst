@@ -46,9 +46,10 @@ By default, Windows uses the `dynamic link library search order`_.
 .. _dynamic link library search order:
    http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586%28v=vs.85%29.aspx
 
-Here is the default DLL search order for desktop applications on Windows XP SP2 and
-later.  The words in parentheses are abbreviations I'll use later in the
-document.
+Here is the default `DLL search order for desktop applications
+<http://msdn.microsoft.com/en-us/library/ms682586.aspx#standard_search_order_for_desktop_applications>`_
+on Windows XP SP2 and later.  The words in parentheses are abbreviations I'll
+use later in the document.
 
 #. Directory containing the loading EXE application (``load-exe``)
 #. System directory (e.g. ``C:\Windows\System32``) (``sys32``)
@@ -80,16 +81,16 @@ the document above):
   and not searched for using S3O.  Again, this always occurs unless you override
   the DLL by using `side-by-side assemblies`_
 
-* "safe DLL search mode": The "safe" in "Safe Standard Search Order" refers to
-  "safe DLL search mode".  This mode is enabled via a entry in the Windows
-  registry. It is enabled by default in all versions of Windows from XP SP2, but
-  disabled on previous versions of XP. If safe search mode is disabled, the
-  current directory gets searched after the directory containing the loading
-  application, rather than after the Windows directory. Using the abbreviations,
-  this gives the search order ``load-exe, pwd, sys32, sys16, win, env-paths``.
-  (See `loadlibrary explorer`_ for tests that suggest that enabling safe mode
-  in the registry doesn't change the search order from the disabled state; it
-  looks like the tests were done on XP SP2).
+* Disabling "safe DLL search mode": The "safe" in "Safe Standard Search Order"
+  refers to "safe DLL search mode".  This mode is enabled via a entry in the
+  Windows registry. It is enabled by default in all versions of Windows from
+  XP SP2, but disabled on previous versions of XP. If "safe search" mode is
+  disabled, the current directory gets searched after the directory containing
+  the loading application, rather than after the Windows directory. Using the
+  abbreviations, this gives the search order ``load-exe, pwd, sys32, sys16,
+  win, env-paths``.  (See `loadlibrary explorer`_ for tests that suggest that
+  enabling safe mode in the registry doesn't change the search order from the
+  disabled state; it looks like the tests were done on XP SP2).
 
 * ``SetDllDirectory`` function: You can add a single path to the DLL search
   order by calling the ``SetDllDirectory(new_path)`` function.  This inserts
@@ -97,18 +98,35 @@ the document above):
   above, and removes the current directory from the search path. See
   `SetDllDirectory API doc
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ms686203(v=vs.85).aspx>`_.
+  Note (from that page):
+
+     The SetDllDirectory function affects all subsequent calls to the
+     LoadLibrary and LoadLibraryEx functions. It also effectively disables safe
+     DLL search mode while the specified directory is in the search path.
+
   This mode stays in place until specifically disabled by a call
   ``SetDllDirectory(NULL)``.  With the abbreviations this gives ``load-exe,
   new_path, sys32, sys16, win, env-paths``.  This order applies regardless of
   the setting for "safe search".
 
-* ``LOAD_LIBRARY_SEARCH_*`` flags: You can specify an exact search order using the ``LOAD_LIBRARY_SEARCH_*``
-  flags, in systems that support them. Support for this API arrived in 2011 via
-  a security update to Vista and later, called KB2533623_. A version of this
-  update seems be present on a routinely updated copy of Windows 7 that I have.
-  Using this API, you can either pass ``LOAD_LIBRARY_SEARCH_*`` flags to
-  ``LoadLibraryEx`` to affect one call, or use ``SetDefaultDllDirectories`` to
-  set the default flags for the process.  See `LoadLibraryEx API doc
+  Note also the comments on ``SetDllDirectory`` in the documentation for
+  `LoadLibraryEx
+  <http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179.aspx>`_
+  call:
+
+     However, be aware that using SetDllDirectory effectively disables safe DLL
+     search mode while the specified directory is in the search path and it is
+     not thread safe.  If possible, it is best to use AddDllDirectory to modify a
+     default process search path.
+
+* ``LOAD_LIBRARY_SEARCH_*`` flags: You can specify an exact search order using
+  the ``LOAD_LIBRARY_SEARCH_*`` flags, in systems that support them. Support
+  for this API arrived in 2011 via a security update to Vista and later,
+  called KB2533623_. A version of this update seems be present on a routinely
+  updated copy of Windows 7 that I have.  Using this API, you can either pass
+  ``LOAD_LIBRARY_SEARCH_*`` flags to ``LoadLibraryEx`` to affect one call, or
+  use ``SetDefaultDllDirectories`` to set the default flags for the process.
+  See `LoadLibraryEx API doc
   <http://msdn.microsoft.com/en-us/library/windows/desktop/ms684179(v=vs.85).aspx>`_
   for detail.  Flags are:
 
@@ -147,7 +165,9 @@ the document above):
   env-paths`` when safe-search is disabled.  (This is what the documentation
   says, but the author of `loadlibrary explorer`_ claims that, in fact, if
   ``c:\path\to\my.dll`` does not exist, the call fails and the other paths do
-  not get searched, at least on XP SP2).
+  not get searched, at least on XP SP2).  Microsoft refers to this search
+  order as the `alternate DLL search order
+  <http://msdn.microsoft.com/en-us/library/windows/desktop/ms682586.aspx#alternate_search_order_for_desktop_applications>`_.
 
   Experiments suggest that, if you first set DLL search order with
   ``LOAD_LIBRARY_SEARCH_*`` flags to ``SetDefaultDllDiectories``, then call
@@ -420,8 +440,12 @@ Numpy and Windows DLLs
 **********************
 
 * `Discussion of gfortran and DLLs on Windows
-  <https://github.com/scipy/scipy/issues/2829>`_
+  <https://github.com/scipy/scipy/issues/2829>`_;
 * Discussion of `DLL options for the Glasgow Haskell Compiler
-  <https://ghc.haskell.org/trac/ghc/wiki/DynamicByDefault/Windows>`_
+  <https://ghc.haskell.org/trac/ghc/wiki/DynamicByDefault/Windows>`_;
+* Commentary on `shared libraries in windows
+  <https://ghc.haskell.org/trac/ghc/wiki/SharedLibraries/Management#OnWindows>`_
+  on the Glasgow Haskell Compiler wiki.  See discussion of side-by-side
+  assemblies;
 * `Loading a DLL from memory rather than disk
   <https://github.com/fancycode/MemoryModule>`_
