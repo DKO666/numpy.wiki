@@ -27,7 +27,7 @@ You should be able to download and install from this installer to enable
 building 32- and 64- bit Python extensions and wheels on Python 2.7, including
 numpy.
 
-This package doesn't include a Fortran compiler, because there is no MSVS
+As for all MSVS installers, this package doesn't include a Fortran compiler, because there is no MSVS
 Fortran compiler, so you cannot use this package for compiling Scipy.
 
 ***********************
@@ -37,20 +37,16 @@ Python 3.3 / Python 3.4
 Python 3.3 and 3.4 need MSVS 2010 (MSVC++ version 11.0).
 
 Unfortunately there is no equivalent to the Python 2.7 installer for MSVS
-2008, so the installation is rather more complicated, if you want to be able
-to do 32- and 64- bit installs.
+2008, so the installation is rather more complicated.
 
-The procedure is:
-
-* Install MSVC++ 2010, last found here: http://www.visualstudio.com/en-us/downloads/download-visual-studio-vs#DownloadFamilies_4
-* For 64-bit support you will need the WinSDK 7.1 package.
+Your best bet is to install the MSVC compilers via the Windows 7.1 SDK packages - see [these instructions](http://matthew-brett.github.io/pydagogue/python_msvc.html#pythons-3-3-and-3-4).
 
 **********
 Python 3.5
 **********
 
-This is the next version of Python to be released, at the time of writing.
-This will be compiled with MSVS 2015.
+Python 3.5 was compiled with MSVS 2015.  To compile Python 3.5 extensions, you can install [VS 2015
+community edition](https://www.visualstudio.com/products/visual-studio-community-vs>).  Be warned, this is a huge (> 10GB installed size) package that will take a long time to install.
 
 ***********************
 Mixing versions of MSVS
